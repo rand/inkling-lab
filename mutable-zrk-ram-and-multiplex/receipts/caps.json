@@ -1,0 +1,61 @@
+[
+  {
+    "id": "C1",
+    "name": "ZERO_CLOUD_SPEND_LOCAL_M5_MAX_ONLY",
+    "note": "$0.00 local Apple M5 Max execution only. Zero Modal calls, zero phlogiston touches.",
+    "status": "HARD_CAP",
+    "value": 0.0
+  },
+  {
+    "id": "C2",
+    "name": "ISOLATED_OUTPUT_DIR_NO_MUTATION_OF_ORIGINAL_RECEIPTS",
+    "note": "All new binaries, traces, and receipts live under scratch/track_m6a_symmetric_fix/. Zero mutations to track_m6a_preP0_carved_tail/results/ or fixed-point.",
+    "status": "HARD_INVARIANT",
+    "value": true
+  },
+  {
+    "id": "C3",
+    "name": "FULL_ARM_SYMMETRY_AND_BIT_EXACT_PARITY",
+    "note": "All 5 arms (Base_NoMem, Pure_Tier2_ZRK3, TextRAG_Baseline, H_M5e_CachedSysPrefix, H_M6a_PreP0_Unified) share identical warm CachedSysPrefix (rewind_to_cs, 0.0e0 diff), identical val-calibrated abstention threshold (eff_lex_thr_lb=39.40 calibrated strictly on H-M5b val), and bill dense capture_q_l5 (reusing pre-allocated s_qcap with 0.0e0 parity) or sparse pre_p0_lexical_route INSIDE t0.",
+    "status": "HARD_INVARIANT",
+    "value": true
+  },
+  {
+    "id": "C4",
+    "name": "FAIL_CLOSED_ADVERSARIAL_GRADER_SELFTEST",
+    "note": "LivingBench-Phlo graded strictly on generated ans ONLY from JSONL (word-boundary check on <=3 char alnum aliases); mandatory 0/80 adversarial self-test on empty, 'I do not know.', and cue-alone before benchmark runs.",
+    "status": "HARD_INVARIANT",
+    "value": true
+  },
+  {
+    "id": "C5",
+    "name": "ZERO_TEMP_ZERO_AND_ZERO_META_LLMS",
+    "note": "No temperature=0 anywhere (LivingBench uses Sampler temp=0.6/top_k=40/top_p=0.95; H-M5b and D2 use deterministic greedy argmax over logits). Model is thinkingmachines/Inkling-2-Mini-Q4_K_M only.",
+    "status": "HARD_INVARIANT",
+    "value": true
+  },
+  {
+    "id": "S1",
+    "file": "src/bin/m6a_d1_symmetric_bench.rs",
+    "name": "LIVINGBENCH_MAX_NEW_TOKENS",
+    "value": 256,
+    "status": "SORRY",
+    "note": "Raised from decode_96 to decode_256. Measured hit_cap_rate: Base_NoMem 1/80 (1.2%, 1 fail), TextRAG_Baseline 0/80 (0.0%, 0 fails), Pure_Tier2_ZRK3 10/80 (12.5%, 0 fails), H_M5e 10/80 (12.5%, 0 fails), H_M6a_PreP0 12/80 (15.0%, 0 fails). Zero CAP_CONFOUNDED misses across all 4 memory arms (all hit-cap completions already emitted passing answers before looping/elaborating)."
+  },
+  {
+    "id": "S2",
+    "file": "src/bin/m6a_d1_symmetric_bench.rs",
+    "name": "HM5B_ESCALATION_MAX_NEW_TOKENS",
+    "value": 64,
+    "status": "SORRY",
+    "note": "Raised from max_new=16 to max_new=64 on H-M5b escalation and quietness. Measured hit_cap_rate on N=96: Base_NoMem 5/96 (5.2%, 5 fails), Pure_Tier2_ZRK3 51/96 (53.1%, 9 fails due to warm-prefix spillover after correct line-1 answer), Tier1_plus_TextRAG_Esc 3/96 (3.1%, 3 fails), H_M5e and H_M6a_PreP0 16/96 (16.7%, 9 fails). Proves H-M5b 68.75% overall accuracy on H_M6a/H_M5e is unaffected by raising max_new from 16 to 64."
+  },
+  {
+    "id": "S3",
+    "file": "src/bin/m6a_d2_payload_vs_glue.rs",
+    "name": "D2_HM5B_VERBATIM_MAX_NEW_TOKENS",
+    "value": 64,
+    "status": "SORRY",
+    "note": "Raised from max_new=16 to max_new=64 for D2 payload-intact vs glue-drop control (N=48). Full_ZRK3 2/48 hit_cap, Oracle_Entity_Plus_Payload_PM2_Glue 0/48 hit_cap, Oracle_Payload_Intact_Local_Glue_Dropped 43/48 hit_cap (diagnostic spillover loops after dropping ';' stop glue)."
+  }
+]

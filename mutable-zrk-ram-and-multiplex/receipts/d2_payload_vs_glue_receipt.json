@@ -1,0 +1,28 @@
+{
+  "deliverable": "H_M6a_Deliverable_2_Payload_Intact_vs_Glue_Drop_Control",
+  "model": "models/Inkling-2-Mini-Q4_K_M.gguf",
+  "cost_usd": 0.0,
+  "total_elapsed_s": 223.5,
+  "n_verbatim": 48,
+  "max_new_tokens": 64,
+  "gold_routed_top2_count": 48,
+  "mean_local_glue_tokens_dropped_per_chunk": 4.00,
+  "min_local_glue_tokens_dropped_per_chunk": 4,
+  "mean_all_glue_tokens_dropped_per_chunk": 31.21,
+  "traces_path": "scratch/track_m6a_symmetric_fix/results/d2_payload_vs_glue_traces.jsonl",
+  "key_pairwise_mcnemar": {
+    "local_glue_dropped_vs_queryblind_m32": {"n10": 4, "n01": 0, "p_exact": 0.125000},
+    "all_glue_dropped_vs_queryblind_m32": {"n10": 1, "n01": 0, "p_exact": 1.000000},
+    "payload_pm2_glue_vs_payload_only": {"n10": 47, "n01": 0, "p_exact": 0.000000},
+    "entity_plus_pm2_vs_payload_pm2": {"n10": 1, "n01": 0, "p_exact": 1.000000}
+  },
+  "arms": {
+    "Full_ZRK3_Intact": {"mean_toks_per_chunk": 67.09, "kib_per_chunk_8slot_q8": 1090.2, "verbatim_exact_hits": 47, "verbatim_exact_acc": 0.9792, "exact_wilson95": [0.8910, 0.9963], "verbatim_contains_hits": 48, "verbatim_contains_acc": 1.0000, "hex_alnum_match_hits": 48, "hex_alnum_match_acc": 1.0000, "gold_digest_exact_intact_count": 48, "gold_hex_alnum_intact_count": 48, "hit_cap_count": 2, "hit_cap_rate": 0.0417, "mcnemar_vs_full": {"full_only_n10": 0, "arm_only_n01": 0, "p_exact": 1.000000}},
+    "QueryBlind_ZRK3_Mini_M32": {"mean_toks_per_chunk": 32.00, "kib_per_chunk_8slot_q8": 520.0, "verbatim_exact_hits": 0, "verbatim_exact_acc": 0.0000, "exact_wilson95": [0.0000, 0.0741], "verbatim_contains_hits": 0, "verbatim_contains_acc": 0.0000, "hex_alnum_match_hits": 1, "hex_alnum_match_acc": 0.0208, "gold_digest_exact_intact_count": 0, "gold_hex_alnum_intact_count": 1, "hit_cap_count": 32, "hit_cap_rate": 0.6667, "mcnemar_vs_full": {"full_only_n10": 47, "arm_only_n01": 0, "p_exact": 0.000000}},
+    "Oracle_Payload_Intact_Local_Glue_Dropped": {"mean_toks_per_chunk": 65.97, "kib_per_chunk_8slot_q8": 1072.0, "verbatim_exact_hits": 4, "verbatim_exact_acc": 0.0833, "exact_wilson95": [0.0329, 0.1955], "verbatim_contains_hits": 45, "verbatim_contains_acc": 0.9375, "hex_alnum_match_hits": 45, "hex_alnum_match_acc": 0.9375, "gold_digest_exact_intact_count": 0, "gold_hex_alnum_intact_count": 48, "hit_cap_count": 43, "hit_cap_rate": 0.8958, "mcnemar_vs_full": {"full_only_n10": 43, "arm_only_n01": 0, "p_exact": 0.000000}},
+    "Oracle_Payload_Intact_All_Glue_Dropped": {"mean_toks_per_chunk": 46.37, "kib_per_chunk_8slot_q8": 753.5, "verbatim_exact_hits": 1, "verbatim_exact_acc": 0.0208, "exact_wilson95": [0.0037, 0.1090], "verbatim_contains_hits": 25, "verbatim_contains_acc": 0.5208, "hex_alnum_match_hits": 39, "hex_alnum_match_acc": 0.8125, "gold_digest_exact_intact_count": 0, "gold_hex_alnum_intact_count": 48, "hit_cap_count": 36, "hit_cap_rate": 0.7500, "mcnemar_vs_full": {"full_only_n10": 46, "arm_only_n01": 0, "p_exact": 0.000000}},
+    "Oracle_Payload_Only_No_Glue": {"mean_toks_per_chunk": 10.78, "kib_per_chunk_8slot_q8": 175.3, "verbatim_exact_hits": 0, "verbatim_exact_acc": 0.0000, "exact_wilson95": [0.0000, 0.0741], "verbatim_contains_hits": 17, "verbatim_contains_acc": 0.3542, "hex_alnum_match_hits": 29, "hex_alnum_match_acc": 0.6042, "gold_digest_exact_intact_count": 0, "gold_hex_alnum_intact_count": 48, "hit_cap_count": 36, "hit_cap_rate": 0.7500, "mcnemar_vs_full": {"full_only_n10": 47, "arm_only_n01": 0, "p_exact": 0.000000}},
+    "Oracle_Payload_Plus_Local_PM2_Glue": {"mean_toks_per_chunk": 12.46, "kib_per_chunk_8slot_q8": 202.5, "verbatim_exact_hits": 47, "verbatim_exact_acc": 0.9792, "exact_wilson95": [0.8910, 0.9963], "verbatim_contains_hits": 48, "verbatim_contains_acc": 1.0000, "hex_alnum_match_hits": 48, "hex_alnum_match_acc": 1.0000, "gold_digest_exact_intact_count": 48, "gold_hex_alnum_intact_count": 48, "hit_cap_count": 2, "hit_cap_rate": 0.0417, "mcnemar_vs_full": {"full_only_n10": 1, "arm_only_n01": 1, "p_exact": 1.000000}},
+    "Oracle_Entity_Plus_Payload_PM2_Glue": {"mean_toks_per_chunk": 15.27, "kib_per_chunk_8slot_q8": 248.1, "verbatim_exact_hits": 48, "verbatim_exact_acc": 1.0000, "exact_wilson95": [0.9259, 1.0000], "verbatim_contains_hits": 48, "verbatim_contains_acc": 1.0000, "hex_alnum_match_hits": 48, "hex_alnum_match_acc": 1.0000, "gold_digest_exact_intact_count": 48, "gold_hex_alnum_intact_count": 48, "hit_cap_count": 0, "hit_cap_rate": 0.0000, "mcnemar_vs_full": {"full_only_n10": 0, "arm_only_n01": 1, "p_exact": 1.000000}}
+  }
+}

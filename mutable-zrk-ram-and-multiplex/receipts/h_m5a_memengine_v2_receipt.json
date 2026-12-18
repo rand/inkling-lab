@@ -1,0 +1,1738 @@
+{
+  "schema": "h_m5a_memengine_v2_receipt_v1",
+  "generated_utc": "2026-12-17T05:53:48Z",
+  "verdict": {
+    "headline": "H-M5a Neural Memory Engine v2 smashes H-M4's mount bottleneck (64864x warm mount speedup to 0.0004 ms at K=32), lifts test300 conditional utilization from 25.4% to 92.4% (4.0x raw accuracy gain from 15.3% to 61.0%, 85.1% of Phase-1 deduced episodes), saves 135.1 ms TTFT vs live RAG on test300 (1.86x), and on real messy unstructured LivingBench-Phlo (66 real chunks, 80 tasks) achieves 76.7% (46/60) \u2014 matching full text RAG (78.3%, 47/60) and beating Old H-M4 by +30.0 pp while cutting TTFT by 104.4 ms (only +7.2 ms over no-memory base) via a new Metal 4 tensor-core prefill Q8 kernel.",
+    "mechanistic_discoveries_and_honest_boundaries": [
+      {
+        "id": "B1_SinkRealloc_Starvation",
+        "finding": "Carbon's SinkRealloc merger fails on frozen Inkling-2-Mini (0.0% on dev40, 7.7% on test300) because at pos~500 live d<1024 relative-bias tokens leave only baseline p_sink_live=0.1022, starving memory mass to mean p_mem=0.0406 vs BayesExact mean p_mem=0.8052."
+      },
+      {
+        "id": "B2_Surgical_P2Coda_DeNovo_Relay",
+        "finding": "Restricting MemoryBank to Pass-2+Coda (slot_mask=0xC8) guarantees exact 0.0000% Pass 0/1 MoE routing flips (vs 16.9%/44.5% AllPass) but drops de novo disjoint recall from 61.0% to 15.0% on test300 (100% -> 36.7% on K=1 gold). Reading an unseen disjoint KV page requires multi-pass Prelude/P0/P1 address relay before P2+Coda readout, reconciling H-M2's 100% P2+Coda V-only overwrite where the original doc was already mounted across Prelude/P0/P1."
+      },
+      {
+        "id": "B3_SinglePage_vs_MultiPage_Allocation",
+        "finding": "Per-page normalized BayesExact wins on 1-page cards (test300: 61.0% vs 58.3% BayesLogPi; 92.4% vs 88.4% cond util; 100.0% K=1 gold) but catastrophically dilutes 3-4 page unstructured documents on LivingBench-Phlo (6.7% vs 81.7% in diagnostic) because normalizing O_a/L_a per 64-token page forces equal mass onto non-answer sibling pages. Document-Prior BayesLogPi (assigning b_0 + log pi_{doc(p)} equally to sibling pages of doc d with exact intra-document LSE) resolves this cleanly: 76.7% (46/60) overall and 89.3% (25/28) on multi-doc QA, tying full text RAG."
+      },
+      {
+        "id": "B4_test300_Phase1_Reasoning_Ceiling",
+        "finding": "test300 overall accuracy is capped at 71.7% (215/300 raw, 71.9% clean 299 excl. defective duplicate ep=241 INC-210 tie) by Phase-1 Inkling-2-Mini failing Step-1 arithmetic/escalation or truncating at 220 tokens (40 truncations in Family B). Conditional on deduction, H-M5a retrieves gold 92.1% (198/215) and answers correctly 85.1% (183/215)."
+      },
+      {
+        "id": "B5_Bitemporal_Current_Contrast_Echo",
+        "finding": "On LivingBench-Phlo bitemporal_current (N=8), H-M5a retrieves strictly v2 with 8/8 (100.0%) recall and 0 v1 pages mounted, yet scores 3/8 (37.5%) vs RAG 6/8 (75.0%) under strict forbid_any grading because v2 chunks explicitly describe what v1 policy they replaced and direct KV injection causes the model to recite both the new v2 rule and the contrast with v1."
+      },
+      {
+        "id": "B6_Cold_NVMe_vs_APFS_UBC_and_Decode_Overhead",
+        "finding": "In Gate 1D, macOS F_NOCACHE cold reads of recently-written ZRK3 pages still achieve ~18 GB/s via APFS UBC (1.74 ms K=32 all-pass / 0.69 ms surgical vs 34.01 ms ZRK2); true cold NVMe floor at ~6.5 GB/s for 32.5 MiB is ~5.0 ms all-pass / ~1.9 ms surgical (still 7-18x faster than ZRK2). Also on test300 Phase-2 interleaved latency (N=40), H-M5a saves +135.1 ms TTFT vs Real RAG (149.2 vs 277.7 ms, 1.86x) but is 12.3 ms slower than H-M4 FP16 (138.3 ms) over ~8 cue steps due to Q8 decode dequant + BayesExact per-page division across 8 slots."
+      }
+    ]
+  },
+  "milestone_1_zrk3_q8_parity_and_microbench": {
+    "initial_pack_3200_pages_wall_s": 8.05,
+    "initial_pack_throughput_gib_s": 0.39,
+    "post_prefill_kernel_reverification": {
+      "milestone": "M1_zrk3_q8_parity_and_microbench",
+      "zrk3_file_bytes": 3408805888,
+      "zrk3_file_gib": 3.1747,
+      "zrk3_pages": 3200,
+      "zrk3_pack_wall_s": 0.0,
+      "zrk3_mmap_nocopy_open_ms": 0.29,
+      "gate_1a_exact_zero_parity": {
+        "k0_max_abs_logit_diff": 0,
+        "masked_k8_dispatch_max_abs_logit_diff": 0,
+        "split_3cb_pass0_to_pass2_max_abs_logit_diff": 0,
+        "exact_token_match_16_steps": true
+      },
+      "gate_1b_q8_direct_vs_fp16_ref": {
+        "k_pages": 8,
+        "attn_output_max_abs_err": 0.001871824,
+        "attn_output_rms_err": 0.0001528028,
+        "step0_logits_max_abs_err": 0.0007896423,
+        "step0_logits_rms_err": 0.0001370934,
+        "step0_argmax_match": true,
+        "seeded_16_step_exact_tok_matches": 16,
+        "argmax_16_step_matches": 16
+      },
+      "gate_1c_moe_routing_isolation_k8": {
+        "all_pass_uniform": {
+          "pass0_flip": 0.039931,
+          "pass1_flip": 0.102865,
+          "pass2_coda_flip": 0.111979,
+          "max_dlogit": 10.9253
+        },
+        "surgical_p2coda_uniform": {
+          "pass0_flip": 0.0,
+          "pass1_flip": 0.0,
+          "pass2_coda_flip": 0.027778,
+          "max_dlogit": 4.5011
+        },
+        "surgical_p2coda_sinkrealloc": {
+          "pass0_flip": 0.0,
+          "pass1_flip": 0.0,
+          "pass2_coda_flip": 0.000868,
+          "max_dlogit": 0.8611
+        }
+      },
+      "gate_1d_interleaved_abab_mount_and_decode": [
+        {
+          "k": 1,
+          "zrk2_warm_ms": {
+            "mean": 0.8416,
+            "median": 0.8406,
+            "p95": 0.8508
+          },
+          "zrk3_zerocopy_warm_ms": {
+            "mean": 9e-05,
+            "median": 4e-05,
+            "p95": 0.00038
+          },
+          "warm_speedup_x": 20014.9,
+          "zrk2_cold_ms": {
+            "mean": 1.068,
+            "median": 1.045,
+            "p95": 1.28
+          },
+          "zrk3_cold_all_ms": {
+            "mean": 0.045,
+            "median": 0.037,
+            "p95": 0.142
+          },
+          "zrk3_cold_surgical_ms": {
+            "mean": 0.016,
+            "median": 0.016,
+            "p95": 0.039
+          },
+          "cold_all_speedup_x": 28.56,
+          "cold_surgical_speedup_x": 67.05,
+          "decode_ms_per_tok": {
+            "k0_base": 15.076,
+            "q8_all_pass": 15.087,
+            "q8_surgical_p2coda": 15.254,
+            "q8_3cb_pass0_to_pass2": 15.137
+          }
+        },
+        {
+          "k": 4,
+          "zrk2_warm_ms": {
+            "mean": 3.4934,
+            "median": 3.4754,
+            "p95": 3.7095
+          },
+          "zrk3_zerocopy_warm_ms": {
+            "mean": 0.0001,
+            "median": 0.00013,
+            "p95": 0.00025
+          },
+          "warm_speedup_x": 27803.3,
+          "zrk2_cold_ms": {
+            "mean": 4.362,
+            "median": 4.3,
+            "p95": 4.919
+          },
+          "zrk3_cold_all_ms": {
+            "mean": 0.193,
+            "median": 0.175,
+            "p95": 0.439
+          },
+          "zrk3_cold_surgical_ms": {
+            "mean": 0.065,
+            "median": 0.055,
+            "p95": 0.156
+          },
+          "cold_all_speedup_x": 24.55,
+          "cold_surgical_speedup_x": 78.71,
+          "decode_ms_per_tok": {
+            "k0_base": 15.007,
+            "q8_all_pass": 15.392,
+            "q8_surgical_p2coda": 14.509,
+            "q8_3cb_pass0_to_pass2": 14.465
+          }
+        },
+        {
+          "k": 8,
+          "zrk2_warm_ms": {
+            "mean": 6.761,
+            "median": 6.7738,
+            "p95": 6.8037
+          },
+          "zrk3_zerocopy_warm_ms": {
+            "mean": 0.00017,
+            "median": 0.00017,
+            "p95": 0.00033
+          },
+          "warm_speedup_x": 40806.0,
+          "zrk2_cold_ms": {
+            "mean": 8.42,
+            "median": 8.41,
+            "p95": 8.574
+          },
+          "zrk3_cold_all_ms": {
+            "mean": 0.386,
+            "median": 0.345,
+            "p95": 0.73
+          },
+          "zrk3_cold_surgical_ms": {
+            "mean": 0.152,
+            "median": 0.154,
+            "p95": 0.278
+          },
+          "cold_all_speedup_x": 24.39,
+          "cold_surgical_speedup_x": 54.43,
+          "decode_ms_per_tok": {
+            "k0_base": 13.765,
+            "q8_all_pass": 13.659,
+            "q8_surgical_p2coda": 13.929,
+            "q8_3cb_pass0_to_pass2": 13.633
+          }
+        },
+        {
+          "k": 16,
+          "zrk2_warm_ms": {
+            "mean": 14.7489,
+            "median": 15.2482,
+            "p95": 16.0101
+          },
+          "zrk3_zerocopy_warm_ms": {
+            "mean": 0.00017,
+            "median": 0.00017,
+            "p95": 0.00042
+          },
+          "warm_speedup_x": 91306.6,
+          "zrk2_cold_ms": {
+            "mean": 18.473,
+            "median": 18.611,
+            "p95": 20.855
+          },
+          "zrk3_cold_all_ms": {
+            "mean": 0.867,
+            "median": 0.799,
+            "p95": 1.516
+          },
+          "zrk3_cold_surgical_ms": {
+            "mean": 0.332,
+            "median": 0.302,
+            "p95": 0.598
+          },
+          "cold_all_speedup_x": 23.29,
+          "cold_surgical_speedup_x": 61.68,
+          "decode_ms_per_tok": {
+            "k0_base": 14.098,
+            "q8_all_pass": 14.262,
+            "q8_surgical_p2coda": 14.34,
+            "q8_3cb_pass0_to_pass2": 13.858
+          }
+        },
+        {
+          "k": 32,
+          "zrk2_warm_ms": {
+            "mean": 27.0434,
+            "median": 27.0482,
+            "p95": 27.1397
+          },
+          "zrk3_zerocopy_warm_ms": {
+            "mean": 0.00035,
+            "median": 0.00042,
+            "p95": 0.00054
+          },
+          "warm_speedup_x": 64863.7,
+          "zrk2_cold_ms": {
+            "mean": 34.074,
+            "median": 34.007,
+            "p95": 35.104
+          },
+          "zrk3_cold_all_ms": {
+            "mean": 1.806,
+            "median": 1.742,
+            "p95": 2.664
+          },
+          "zrk3_cold_surgical_ms": {
+            "mean": 0.677,
+            "median": 0.685,
+            "p95": 0.909
+          },
+          "cold_all_speedup_x": 19.53,
+          "cold_surgical_speedup_x": 49.66,
+          "decode_ms_per_tok": {
+            "k0_base": 13.805,
+            "q8_all_pass": 13.336,
+            "q8_surgical_p2coda": 13.11,
+            "q8_3cb_pass0_to_pass2": 13.379
+          }
+        }
+      ]
+    },
+    "prefill_q8_tensor_core_parity": {
+      "logit_rms_vs_step_q8": 0.02043142,
+      "logit_max_abs_vs_step_q8": 0.08916759,
+      "argmax_match": true
+    }
+  },
+  "milestone_2_and_3_dev40_calibration": {
+    "initial_calibration_receipt": {
+      "split": "dev40",
+      "n_episodes": 40,
+      "index_build_wall_s": 1.612,
+      "gold_in_top8_hybrid_p0": 31,
+      "router_showdown": {
+        "H-M4_Unwhitened_L5_16tok": {
+          "n": 40,
+          "r1": 0.025,
+          "r4": 0.475,
+          "r8": 0.625,
+          "mrr": 0.2097,
+          "mean_route_ms": 16.854
+        },
+        "Whitened_L5_MultiPeak_16tok": {
+          "n": 40,
+          "r1": 0.125,
+          "r4": 0.2,
+          "r8": 0.225,
+          "mrr": 0.1773,
+          "mean_route_ms": 43.541
+        },
+        "Whitened_P0_L11_MultiPeak_16tok": {
+          "n": 40,
+          "r1": 0.0,
+          "r4": 0.0,
+          "r8": 0.025,
+          "mrr": 0.014,
+          "mean_route_ms": 42.433
+        },
+        "Whitened_P0_L11_SingleTok_Delta0": {
+          "n": 40,
+          "r1": 0.0,
+          "r4": 0.0,
+          "r8": 0.0,
+          "mrr": 0.0039,
+          "mean_route_ms": 2.949
+        },
+        "Sparse_64bit_IDF_Conj_24tok": {
+          "n": 40,
+          "r1": 0.7,
+          "r4": 0.775,
+          "r8": 0.775,
+          "mrr": 0.7197,
+          "mean_route_ms": 0.08
+        },
+        "Hybrid_L5_16tok_plus_Sparse": {
+          "n": 40,
+          "r1": 0.7,
+          "r4": 0.775,
+          "r8": 0.775,
+          "mrr": 0.7336,
+          "mean_route_ms": 42.832
+        },
+        "Hybrid_P0_L11_Delta0_plus_Sparse": {
+          "n": 40,
+          "r1": 0.725,
+          "r4": 0.775,
+          "r8": 0.775,
+          "mrr": 0.7453,
+          "mean_route_ms": 3.204
+        }
+      },
+      "pass0_to_pass2_overlap_timing_ms": {
+        "n": 20,
+        "mean_pass0_ms": 8.644,
+        "mean_route_in_pass1_ms": 3.1053,
+        "mean_overlapped_step_ms": 68.243,
+        "mean_single_cb_step_ms": 15.125,
+        "mean_exposed_overhead_ms": 53.118
+      },
+      "mechanism_showdown": [
+        {
+          "name": "Uniform_AllPass",
+          "combine_mode": 0,
+          "slot_mask": 255,
+          "tau_r": 0.35,
+          "b0": 2.5,
+          "use_log_pi": false,
+          "rho_max": 0.0,
+          "tau_0": 0.0,
+          "hits_sub": 0,
+          "acc_sub": 0.0,
+          "hits_strict": 0,
+          "acc_strict": 0.0,
+          "hits_cond_gold": 0,
+          "cond_util": 0.0
+        },
+        {
+          "name": "Uniform_SurgP2Coda",
+          "combine_mode": 0,
+          "slot_mask": 200,
+          "tau_r": 0.35,
+          "b0": 2.5,
+          "use_log_pi": false,
+          "rho_max": 0.0,
+          "tau_0": 0.0,
+          "hits_sub": 0,
+          "acc_sub": 0.0,
+          "hits_strict": 0,
+          "acc_strict": 0.0,
+          "hits_cond_gold": 0,
+          "cond_util": 0.0
+        },
+        {
+          "name": "BayesLogPi_All_t025_b25",
+          "combine_mode": 0,
+          "slot_mask": 255,
+          "tau_r": 0.25,
+          "b0": 2.5,
+          "use_log_pi": true,
+          "rho_max": 0.0,
+          "tau_0": 0.0,
+          "hits_sub": 25,
+          "acc_sub": 0.625,
+          "hits_strict": 25,
+          "acc_strict": 0.625,
+          "hits_cond_gold": 25,
+          "cond_util": 0.8065
+        },
+        {
+          "name": "BayesLogPi_All_t050_b25",
+          "combine_mode": 0,
+          "slot_mask": 255,
+          "tau_r": 0.5,
+          "b0": 2.5,
+          "use_log_pi": true,
+          "rho_max": 0.0,
+          "tau_0": 0.0,
+          "hits_sub": 25,
+          "acc_sub": 0.625,
+          "hits_strict": 25,
+          "acc_strict": 0.625,
+          "hits_cond_gold": 25,
+          "cond_util": 0.8065
+        },
+        {
+          "name": "BayesLogPi_All_t100_b25",
+          "combine_mode": 0,
+          "slot_mask": 255,
+          "tau_r": 1.0,
+          "b0": 2.5,
+          "use_log_pi": true,
+          "rho_max": 0.0,
+          "tau_0": 0.0,
+          "hits_sub": 25,
+          "acc_sub": 0.625,
+          "hits_strict": 25,
+          "acc_strict": 0.625,
+          "hits_cond_gold": 25,
+          "cond_util": 0.8065
+        },
+        {
+          "name": "BayesLogPi_All_t050_b30",
+          "combine_mode": 0,
+          "slot_mask": 255,
+          "tau_r": 0.5,
+          "b0": 3.0,
+          "use_log_pi": true,
+          "rho_max": 0.0,
+          "tau_0": 0.0,
+          "hits_sub": 26,
+          "acc_sub": 0.65,
+          "hits_strict": 24,
+          "acc_strict": 0.6,
+          "hits_cond_gold": 26,
+          "cond_util": 0.8387
+        },
+        {
+          "name": "BayesExact_Fixed_r050",
+          "combine_mode": 1,
+          "slot_mask": 255,
+          "tau_r": 0.5,
+          "b0": 0.0,
+          "use_log_pi": true,
+          "rho_max": 0.5,
+          "tau_0": -100.0,
+          "hits_sub": 15,
+          "acc_sub": 0.375,
+          "hits_strict": 9,
+          "acc_strict": 0.225,
+          "hits_cond_gold": 15,
+          "cond_util": 0.4839
+        },
+        {
+          "name": "BayesExact_Adapt_r085_t0",
+          "combine_mode": 1,
+          "slot_mask": 255,
+          "tau_r": 0.5,
+          "b0": 0.0,
+          "use_log_pi": true,
+          "rho_max": 0.85,
+          "tau_0": 0.0,
+          "hits_sub": 28,
+          "acc_sub": 0.7,
+          "hits_strict": 28,
+          "acc_strict": 0.7,
+          "hits_cond_gold": 28,
+          "cond_util": 0.9032
+        },
+        {
+          "name": "BayesExact_Adapt_r090_tm2",
+          "combine_mode": 1,
+          "slot_mask": 255,
+          "tau_r": 0.5,
+          "b0": 0.0,
+          "use_log_pi": true,
+          "rho_max": 0.9,
+          "tau_0": -2.0,
+          "hits_sub": 28,
+          "acc_sub": 0.7,
+          "hits_strict": 28,
+          "acc_strict": 0.7,
+          "hits_cond_gold": 28,
+          "cond_util": 0.9032
+        },
+        {
+          "name": "SinkRealloc_All_t0",
+          "combine_mode": 2,
+          "slot_mask": 255,
+          "tau_r": 0.5,
+          "b0": 0.0,
+          "use_log_pi": true,
+          "rho_max": 0.0,
+          "tau_0": 0.0,
+          "hits_sub": 0,
+          "acc_sub": 0.0,
+          "hits_strict": 0,
+          "acc_strict": 0.0,
+          "hits_cond_gold": 0,
+          "cond_util": 0.0
+        },
+        {
+          "name": "SinkRealloc_All_tm2",
+          "combine_mode": 2,
+          "slot_mask": 255,
+          "tau_r": 0.5,
+          "b0": 0.0,
+          "use_log_pi": true,
+          "rho_max": 0.0,
+          "tau_0": -2.0,
+          "hits_sub": 0,
+          "acc_sub": 0.0,
+          "hits_strict": 0,
+          "acc_strict": 0.0,
+          "hits_cond_gold": 0,
+          "cond_util": 0.0
+        },
+        {
+          "name": "SinkRealloc_All_tm4",
+          "combine_mode": 2,
+          "slot_mask": 255,
+          "tau_r": 0.5,
+          "b0": 0.0,
+          "use_log_pi": true,
+          "rho_max": 0.0,
+          "tau_0": -4.0,
+          "hits_sub": 1,
+          "acc_sub": 0.025,
+          "hits_strict": 0,
+          "acc_strict": 0.0,
+          "hits_cond_gold": 1,
+          "cond_util": 0.0323
+        },
+        {
+          "name": "SinkReallocNorm_All_tm2",
+          "combine_mode": 3,
+          "slot_mask": 255,
+          "tau_r": 0.5,
+          "b0": 0.0,
+          "use_log_pi": true,
+          "rho_max": 0.0,
+          "tau_0": -2.0,
+          "hits_sub": 0,
+          "acc_sub": 0.0,
+          "hits_strict": 0,
+          "acc_strict": 0.0,
+          "hits_cond_gold": 0,
+          "cond_util": 0.0
+        },
+        {
+          "name": "BayesLogPi_SurgP2Coda_t050_b25",
+          "combine_mode": 0,
+          "slot_mask": 200,
+          "tau_r": 0.5,
+          "b0": 2.5,
+          "use_log_pi": true,
+          "rho_max": 0.0,
+          "tau_0": 0.0,
+          "hits_sub": 1,
+          "acc_sub": 0.025,
+          "hits_strict": 0,
+          "acc_strict": 0.0,
+          "hits_cond_gold": 1,
+          "cond_util": 0.0323
+        },
+        {
+          "name": "BayesLogPi_SurgP2Coda_t050_b35",
+          "combine_mode": 0,
+          "slot_mask": 200,
+          "tau_r": 0.5,
+          "b0": 3.5,
+          "use_log_pi": true,
+          "rho_max": 0.0,
+          "tau_0": 0.0,
+          "hits_sub": 8,
+          "acc_sub": 0.2,
+          "hits_strict": 0,
+          "acc_strict": 0.0,
+          "hits_cond_gold": 8,
+          "cond_util": 0.2581
+        },
+        {
+          "name": "BayesLogPi_P1P2Coda_t050_b25",
+          "combine_mode": 0,
+          "slot_mask": 248,
+          "tau_r": 0.5,
+          "b0": 2.5,
+          "use_log_pi": true,
+          "rho_max": 0.0,
+          "tau_0": 0.0,
+          "hits_sub": 1,
+          "acc_sub": 0.025,
+          "hits_strict": 0,
+          "acc_strict": 0.0,
+          "hits_cond_gold": 1,
+          "cond_util": 0.0323
+        },
+        {
+          "name": "BayesLogPi_LateNoPE_t050_b25",
+          "combine_mode": 0,
+          "slot_mask": 172,
+          "tau_r": 0.5,
+          "b0": 2.5,
+          "use_log_pi": true,
+          "rho_max": 0.0,
+          "tau_0": 0.0,
+          "hits_sub": 0,
+          "acc_sub": 0.0,
+          "hits_strict": 0,
+          "acc_strict": 0.0,
+          "hits_cond_gold": 0,
+          "cond_util": 0.0
+        },
+        {
+          "name": "SinkRealloc_SurgP2Coda_tm2",
+          "combine_mode": 2,
+          "slot_mask": 200,
+          "tau_r": 0.5,
+          "b0": 0.0,
+          "use_log_pi": true,
+          "rho_max": 0.0,
+          "tau_0": -2.0,
+          "hits_sub": 1,
+          "acc_sub": 0.025,
+          "hits_strict": 1,
+          "acc_strict": 0.025,
+          "hits_cond_gold": 1,
+          "cond_util": 0.0323
+        },
+        {
+          "name": "SinkReallocNorm_SurgP2Coda_tm2",
+          "combine_mode": 3,
+          "slot_mask": 200,
+          "tau_r": 0.5,
+          "b0": 0.0,
+          "use_log_pi": true,
+          "rho_max": 0.0,
+          "tau_0": -2.0,
+          "hits_sub": 1,
+          "acc_sub": 0.025,
+          "hits_strict": 1,
+          "acc_strict": 0.025,
+          "hits_cond_gold": 1,
+          "cond_util": 0.0323
+        },
+        {
+          "name": "BayesExact_SurgP2Coda_r090_tm2",
+          "combine_mode": 1,
+          "slot_mask": 200,
+          "tau_r": 0.5,
+          "b0": 0.0,
+          "use_log_pi": true,
+          "rho_max": 0.9,
+          "tau_0": -2.0,
+          "hits_sub": 3,
+          "acc_sub": 0.075,
+          "hits_strict": 0,
+          "acc_strict": 0.0,
+          "hits_cond_gold": 3,
+          "cond_util": 0.0968
+        }
+      ]
+    },
+    "wiener_tikhonov_and_warm_overlap_and_locus_dissection_dev40": {
+      "source_log": "m5a_dev40_diag2 (task-149.log)",
+      "index_build_wall_s": 2.25,
+      "gold_in_top8_hybrid_p0": 32,
+      "wiener_router_showdown_dev40": {
+        "Wiener_L5_16tok": {
+          "r1": 0.125,
+          "r4": 0.4,
+          "r8": 0.475,
+          "mrr": 0.2483,
+          "mean_route_ms": 26.23
+        },
+        "Wiener_P0L11_16tok": {
+          "r1": 0.025,
+          "r4": 0.05,
+          "r8": 0.05,
+          "mrr": 0.0542,
+          "mean_route_ms": 23.9
+        },
+        "Wiener_P0L17_16tok": {
+          "r1": 0.0,
+          "r4": 0.0,
+          "r8": 0.0,
+          "mrr": 0.0041,
+          "mean_route_ms": 23.99
+        },
+        "Wiener_P0L11_Cue1Tok_Delta0": {
+          "r1": 0.0,
+          "r4": 0.025,
+          "r8": 0.025,
+          "mrr": 0.0262,
+          "mean_route_ms": 1.63
+        },
+        "Wiener_P0L17_Cue1Tok_Delta0": {
+          "r1": 0.0,
+          "r4": 0.0,
+          "r8": 0.0,
+          "mrr": 0.0027,
+          "mean_route_ms": 1.57
+        },
+        "Hybrid_WienerL5_plus_Sparse": {
+          "r1": 0.725,
+          "r4": 0.775,
+          "r8": 0.775,
+          "mrr": 0.7476,
+          "mean_route_ms": 24.46
+        },
+        "Hybrid_WienerP0Cue1_plus_Sparse": {
+          "r1": 0.725,
+          "r4": 0.8,
+          "r8": 0.8,
+          "mrr": 0.7642,
+          "mean_route_ms": 1.75
+        }
+      },
+      "warm_interleaved_abab_pass0_to_pass2_overlap_n20_ms": {
+        "single_cb_step_ms": 11.31,
+        "overlapped_3cb_with_live_route_ms": 11.26,
+        "route_inside_pass1_ms": 1.68,
+        "exposed_overhead_ms": -0.04
+      },
+      "head_telemetry_cue_token_dev40": {
+        "baseline_p_sink_live": 0.1022,
+        "bayes_exact_mean_p_mem": 0.8052,
+        "sink_realloc_norm_mean_p_mem": 0.0406
+      },
+      "surgical_locus_dissection_dev40": {
+        "BayesExact_AllPass_0xFF": {
+          "hits": 28,
+          "n": 40,
+          "acc": 0.7,
+          "cond": 0.875
+        },
+        "BayesExact_L5Only_0x01": {
+          "hits": 0,
+          "n": 40,
+          "acc": 0.0,
+          "cond": 0.0
+        },
+        "BayesExact_P0Only_0x06": {
+          "hits": 0,
+          "n": 40,
+          "acc": 0.0,
+          "cond": 0.0
+        },
+        "BayesExact_L5_P0_0x07": {
+          "hits": 0,
+          "n": 40,
+          "acc": 0.0,
+          "cond": 0.0
+        },
+        "BayesExact_L5_P2Coda_0xC9": {
+          "hits": 10,
+          "n": 40,
+          "acc": 0.25,
+          "cond": 0.3125
+        },
+        "BayesExact_P0_P2Coda_0xCE": {
+          "hits": 3,
+          "n": 40,
+          "acc": 0.075,
+          "cond": 0.0938
+        },
+        "BayesExact_P1_P2Coda_0xF8": {
+          "hits": 8,
+          "n": 40,
+          "acc": 0.2,
+          "cond": 0.25
+        },
+        "BayesExact_P2Coda_0xC8": {
+          "hits": 3,
+          "n": 40,
+          "acc": 0.075,
+          "cond": 0.0938
+        },
+        "SinkReallocNorm_AllPass": {
+          "hits": 0,
+          "n": 40,
+          "acc": 0.0,
+          "cond": 0.0
+        }
+      }
+    }
+  },
+  "milestone_4_test300_ablation_and_latency": {
+    "test300_and_interference_ablation": {
+      "benchmark": "test300_and_interference_ablation",
+      "defective_episode_excluded_in_clean299": 241,
+      "dev40_locked_params": {
+        "alpha_dense": 10,
+        "alpha_lex": 1,
+        "beta_conj": 1.25,
+        "tau_r": 0.5,
+        "rho_max": 0.9,
+        "tau_0": -2,
+        "b0_logpi": 2.5
+      },
+      "wall_s": 2160.51,
+      "index_build_s": 1.49,
+      "deduced_target_rate": {
+        "raw_300": 0.7167,
+        "hits_300": 215,
+        "clean_299": 0.7191,
+        "hits_299": 215
+      },
+      "retrieval_test300": {
+        "H-M4_Unwhitened_L5_16tok": {
+          "raw_300": {
+            "n": 300,
+            "r1": 0.2267,
+            "r4": 0.5433,
+            "r8": 0.6033,
+            "mrr": 0.3731
+          },
+          "clean_299": {
+            "n": 299,
+            "r1": 0.2274,
+            "r4": 0.5452,
+            "r8": 0.6054,
+            "mrr": 0.3744
+          },
+          "mean_route_ms": 10.9
+        },
+        "Wiener_L5_4Peak_4tok": {
+          "raw_300": {
+            "n": 300,
+            "r1": 0.0033,
+            "r4": 0.0167,
+            "r8": 0.05,
+            "mrr": 0.03
+          },
+          "clean_299": {
+            "n": 299,
+            "r1": 0.0033,
+            "r4": 0.0167,
+            "r8": 0.0502,
+            "mrr": 0.0301
+          },
+          "mean_route_ms": 5.356
+        },
+        "Sparse_64bit_IDF_Conj_24tok": {
+          "raw_300": {
+            "n": 300,
+            "r1": 0.62,
+            "r4": 0.6533,
+            "r8": 0.6567,
+            "mrr": 0.6366
+          },
+          "clean_299": {
+            "n": 299,
+            "r1": 0.6221,
+            "r4": 0.6555,
+            "r8": 0.6589,
+            "mrr": 0.6388
+          },
+          "mean_route_ms": 0.042
+        },
+        "Hybrid_WienerL5_plus_Sparse": {
+          "raw_300": {
+            "n": 300,
+            "r1": 0.6167,
+            "r4": 0.6567,
+            "r8": 0.66,
+            "mrr": 0.6353
+          },
+          "clean_299": {
+            "n": 299,
+            "r1": 0.6187,
+            "r4": 0.6589,
+            "r8": 0.6622,
+            "mrr": 0.6374
+          },
+          "mean_route_ms": 5.483
+        },
+        "Hybrid_WienerP0Cue1_plus_Sparse": {
+          "raw_300": {
+            "n": 300,
+            "r1": 0.62,
+            "r4": 0.65,
+            "r8": 0.66,
+            "mrr": 0.6361
+          },
+          "clean_299": {
+            "n": 299,
+            "r1": 0.6221,
+            "r4": 0.6522,
+            "r8": 0.6622,
+            "mrr": 0.6382
+          },
+          "mean_route_ms": 1.605
+        }
+      },
+      "end_to_end_test300": {
+        "H-M4_Baseline_OldL5_Uniform": {
+          "raw_300": {
+            "hits_sub": 46,
+            "acc_sub": 0.1533,
+            "hits_strict": 46,
+            "acc_strict": 0.1533,
+            "gold_present": 181,
+            "cond_util": 0.2541
+          },
+          "clean_299": {
+            "hits_sub": 46,
+            "acc_sub": 0.1538,
+            "hits_strict": 46,
+            "acc_strict": 0.1538,
+            "gold_present": 181,
+            "cond_util": 0.2541
+          },
+          "by_family": {
+            "A_multihop": {
+              "hits": 19,
+              "n": 100,
+              "acc": 0.19
+            },
+            "B_escalation_pivot": {
+              "hits": 10,
+              "n": 100,
+              "acc": 0.1
+            },
+            "C_arithmetic_index": {
+              "hits": 17,
+              "n": 100,
+              "acc": 0.17
+            }
+          },
+          "by_fact_type": {
+            "backup_relay": {
+              "hits": 5,
+              "n": 100,
+              "acc": 0.05
+            },
+            "calibration_reagent": {
+              "hits": 30,
+              "n": 100,
+              "acc": 0.3
+            },
+            "override_key": {
+              "hits": 11,
+              "n": 100,
+              "acc": 0.11
+            }
+          }
+        },
+        "H-M5a_BayesPrior_ExactAdapt": {
+          "raw_300": {
+            "hits_sub": 183,
+            "acc_sub": 0.61,
+            "hits_strict": 178,
+            "acc_strict": 0.5933,
+            "gold_present": 198,
+            "cond_util": 0.9242
+          },
+          "clean_299": {
+            "hits_sub": 183,
+            "acc_sub": 0.612,
+            "hits_strict": 178,
+            "acc_strict": 0.5953,
+            "gold_present": 198,
+            "cond_util": 0.9242
+          },
+          "by_family": {
+            "A_multihop": {
+              "hits": 79,
+              "n": 100,
+              "acc": 0.79
+            },
+            "B_escalation_pivot": {
+              "hits": 46,
+              "n": 100,
+              "acc": 0.46
+            },
+            "C_arithmetic_index": {
+              "hits": 58,
+              "n": 100,
+              "acc": 0.58
+            }
+          },
+          "by_fact_type": {
+            "backup_relay": {
+              "hits": 67,
+              "n": 100,
+              "acc": 0.67
+            },
+            "calibration_reagent": {
+              "hits": 54,
+              "n": 100,
+              "acc": 0.54
+            },
+            "override_key": {
+              "hits": 62,
+              "n": 100,
+              "acc": 0.62
+            }
+          }
+        },
+        "H-M5a_BayesPrior_LogPi": {
+          "raw_300": {
+            "hits_sub": 175,
+            "acc_sub": 0.5833,
+            "hits_strict": 172,
+            "acc_strict": 0.5733,
+            "gold_present": 198,
+            "cond_util": 0.8838
+          },
+          "clean_299": {
+            "hits_sub": 175,
+            "acc_sub": 0.5853,
+            "hits_strict": 172,
+            "acc_strict": 0.5753,
+            "gold_present": 198,
+            "cond_util": 0.8838
+          },
+          "by_family": {
+            "A_multihop": {
+              "hits": 74,
+              "n": 100,
+              "acc": 0.74
+            },
+            "B_escalation_pivot": {
+              "hits": 44,
+              "n": 100,
+              "acc": 0.44
+            },
+            "C_arithmetic_index": {
+              "hits": 57,
+              "n": 100,
+              "acc": 0.57
+            }
+          },
+          "by_fact_type": {
+            "backup_relay": {
+              "hits": 62,
+              "n": 100,
+              "acc": 0.62
+            },
+            "calibration_reagent": {
+              "hits": 51,
+              "n": 100,
+              "acc": 0.51
+            },
+            "override_key": {
+              "hits": 62,
+              "n": 100,
+              "acc": 0.62
+            }
+          }
+        },
+        "H-M5a_SinkRealloc": {
+          "raw_300": {
+            "hits_sub": 23,
+            "acc_sub": 0.0767,
+            "hits_strict": 23,
+            "acc_strict": 0.0767,
+            "gold_present": 198,
+            "cond_util": 0.1162
+          },
+          "clean_299": {
+            "hits_sub": 23,
+            "acc_sub": 0.0769,
+            "hits_strict": 23,
+            "acc_strict": 0.0769,
+            "gold_present": 198,
+            "cond_util": 0.1162
+          },
+          "by_family": {
+            "A_multihop": {
+              "hits": 12,
+              "n": 100,
+              "acc": 0.12
+            },
+            "B_escalation_pivot": {
+              "hits": 4,
+              "n": 100,
+              "acc": 0.04
+            },
+            "C_arithmetic_index": {
+              "hits": 7,
+              "n": 100,
+              "acc": 0.07
+            }
+          },
+          "by_fact_type": {
+            "backup_relay": {
+              "hits": 0,
+              "n": 100,
+              "acc": 0.0
+            },
+            "calibration_reagent": {
+              "hits": 23,
+              "n": 100,
+              "acc": 0.23
+            },
+            "override_key": {
+              "hits": 0,
+              "n": 100,
+              "acc": 0.0
+            }
+          }
+        },
+        "H-M5a_Surgical_P2Coda": {
+          "raw_300": {
+            "hits_sub": 45,
+            "acc_sub": 0.15,
+            "hits_strict": 26,
+            "acc_strict": 0.0867,
+            "gold_present": 198,
+            "cond_util": 0.2273
+          },
+          "clean_299": {
+            "hits_sub": 45,
+            "acc_sub": 0.1505,
+            "hits_strict": 26,
+            "acc_strict": 0.087,
+            "gold_present": 198,
+            "cond_util": 0.2273
+          },
+          "by_family": {
+            "A_multihop": {
+              "hits": 14,
+              "n": 100,
+              "acc": 0.14
+            },
+            "B_escalation_pivot": {
+              "hits": 17,
+              "n": 100,
+              "acc": 0.17
+            },
+            "C_arithmetic_index": {
+              "hits": 14,
+              "n": 100,
+              "acc": 0.14
+            }
+          },
+          "by_fact_type": {
+            "backup_relay": {
+              "hits": 13,
+              "n": 100,
+              "acc": 0.13
+            },
+            "calibration_reagent": {
+              "hits": 25,
+              "n": 100,
+              "acc": 0.25
+            },
+            "override_key": {
+              "hits": 7,
+              "n": 100,
+              "acc": 0.07
+            }
+          }
+        }
+      },
+      "moe_route_flips_n60": {
+        "all_pass_bayes_exact": {
+          "pass0": 0.169444,
+          "pass1": 0.445139,
+          "pass2_coda": 0.369792
+        },
+        "surgical_p2_coda": {
+          "pass0": 0.0,
+          "pass1": 0.0,
+          "pass2_coda": 0.117361
+        }
+      },
+      "controlled_8page_interference_ablation_n60": {
+        "K1_gold": {
+          "H-M4_Uniform": {
+            "hits_sub": 56,
+            "acc_sub": 0.9333,
+            "hits_strict": 55,
+            "acc_strict": 0.9167
+          },
+          "BayesPrior_ExactAdapt": {
+            "hits_sub": 60,
+            "acc_sub": 1.0,
+            "hits_strict": 59,
+            "acc_strict": 0.9833
+          },
+          "BayesPrior_LogPi": {
+            "hits_sub": 56,
+            "acc_sub": 0.9333,
+            "hits_strict": 55,
+            "acc_strict": 0.9167
+          },
+          "BayesPrior_EqualPi_Ctrl": {
+            "hits_sub": 60,
+            "acc_sub": 1.0,
+            "hits_strict": 59,
+            "acc_strict": 0.9833
+          },
+          "SinkRealloc": {
+            "hits_sub": 10,
+            "acc_sub": 0.1667,
+            "hits_strict": 10,
+            "acc_strict": 0.1667
+          },
+          "Surgical_P2Coda": {
+            "hits_sub": 22,
+            "acc_sub": 0.3667,
+            "hits_strict": 15,
+            "acc_strict": 0.25
+          }
+        },
+        "K8_gold_plus_7neutral": {
+          "H-M4_Uniform": {
+            "hits_sub": 49,
+            "acc_sub": 0.8167,
+            "hits_strict": 49,
+            "acc_strict": 0.8167
+          },
+          "BayesPrior_ExactAdapt": {
+            "hits_sub": 35,
+            "acc_sub": 0.5833,
+            "hits_strict": 35,
+            "acc_strict": 0.5833
+          },
+          "BayesPrior_LogPi": {
+            "hits_sub": 41,
+            "acc_sub": 0.6833,
+            "hits_strict": 41,
+            "acc_strict": 0.6833
+          },
+          "BayesPrior_EqualPi_Ctrl": {
+            "hits_sub": 0,
+            "acc_sub": 0.0,
+            "hits_strict": 0,
+            "acc_strict": 0.0
+          },
+          "SinkRealloc": {
+            "hits_sub": 5,
+            "acc_sub": 0.0833,
+            "hits_strict": 5,
+            "acc_strict": 0.0833
+          },
+          "Surgical_P2Coda": {
+            "hits_sub": 11,
+            "acc_sub": 0.1833,
+            "hits_strict": 7,
+            "acc_strict": 0.1167
+          }
+        },
+        "K8_gold_plus_7diff_attr": {
+          "H-M4_Uniform": {
+            "hits_sub": 24,
+            "acc_sub": 0.4,
+            "hits_strict": 24,
+            "acc_strict": 0.4
+          },
+          "BayesPrior_ExactAdapt": {
+            "hits_sub": 35,
+            "acc_sub": 0.5833,
+            "hits_strict": 35,
+            "acc_strict": 0.5833
+          },
+          "BayesPrior_LogPi": {
+            "hits_sub": 38,
+            "acc_sub": 0.6333,
+            "hits_strict": 38,
+            "acc_strict": 0.6333
+          },
+          "BayesPrior_EqualPi_Ctrl": {
+            "hits_sub": 0,
+            "acc_sub": 0.0,
+            "hits_strict": 0,
+            "acc_strict": 0.0
+          },
+          "SinkRealloc": {
+            "hits_sub": 5,
+            "acc_sub": 0.0833,
+            "hits_strict": 5,
+            "acc_strict": 0.0833
+          },
+          "Surgical_P2Coda": {
+            "hits_sub": 11,
+            "acc_sub": 0.1833,
+            "hits_strict": 7,
+            "acc_strict": 0.1167
+          }
+        },
+        "K8_gold_plus_7same_attr": {
+          "H-M4_Uniform": {
+            "hits_sub": 8,
+            "acc_sub": 0.1333,
+            "hits_strict": 7,
+            "acc_strict": 0.1167
+          },
+          "BayesPrior_ExactAdapt": {
+            "hits_sub": 32,
+            "acc_sub": 0.5333,
+            "hits_strict": 32,
+            "acc_strict": 0.5333
+          },
+          "BayesPrior_LogPi": {
+            "hits_sub": 33,
+            "acc_sub": 0.55,
+            "hits_strict": 32,
+            "acc_strict": 0.5333
+          },
+          "BayesPrior_EqualPi_Ctrl": {
+            "hits_sub": 0,
+            "acc_sub": 0.0,
+            "hits_strict": 0,
+            "acc_strict": 0.0
+          },
+          "SinkRealloc": {
+            "hits_sub": 5,
+            "acc_sub": 0.0833,
+            "hits_strict": 5,
+            "acc_strict": 0.0833
+          },
+          "Surgical_P2Coda": {
+            "hits_sub": 9,
+            "acc_sub": 0.15,
+            "hits_strict": 7,
+            "acc_strict": 0.1167
+          }
+        }
+      }
+    },
+    "interleaved_abab_e2e_latency_vs_rag_n40": {
+      "benchmark": "interleaved_abab_e2e_latency_vs_rag",
+      "n_episodes": 40,
+      "arms": {
+        "H-M4_Sync_ZRK2": {
+          "n": 40,
+          "hits": 2,
+          "acc": 0.05,
+          "route_ms": {
+            "mean": 9.171,
+            "median": 8.985,
+            "p95": 10.094
+          },
+          "mount_or_prefill_ms": {
+            "mean": 16.433,
+            "median": 7.817,
+            "p95": 42.715
+          },
+          "phase2_ttft_ms": {
+            "mean": 136.938,
+            "median": 138.316,
+            "p95": 161.546
+          },
+          "phase2_total_ms": {
+            "mean": 462.905,
+            "median": 473.443,
+            "p95": 517.718
+          },
+          "e2e_total_ms": {
+            "mean": 2801.076,
+            "median": 2812.912,
+            "p95": 4213.09
+          }
+        },
+        "Real_RAG_Prefill_K8": {
+          "n": 40,
+          "hits": 21,
+          "acc": 0.525,
+          "route_ms": {
+            "mean": 1.617,
+            "median": 1.623,
+            "p95": 1.71
+          },
+          "mount_or_prefill_ms": {
+            "mean": 282.72,
+            "median": 276.039,
+            "p95": 354.146
+          },
+          "phase2_ttft_ms": {
+            "mean": 284.393,
+            "median": 277.713,
+            "p95": 355.774
+          },
+          "phase2_total_ms": {
+            "mean": 671.607,
+            "median": 696.871,
+            "p95": 843.849
+          },
+          "e2e_total_ms": {
+            "mean": 3009.778,
+            "median": 2912.812,
+            "p95": 4577.583
+          }
+        },
+        "H-M5a_ZeroCopy_ZRK3": {
+          "n": 40,
+          "hits": 20,
+          "acc": 0.5,
+          "route_ms": {
+            "mean": 1.585,
+            "median": 1.582,
+            "p95": 1.683
+          },
+          "mount_or_prefill_ms": {
+            "mean": 0.001,
+            "median": 0.001,
+            "p95": 0.001
+          },
+          "phase2_ttft_ms": {
+            "mean": 149.244,
+            "median": 149.208,
+            "p95": 171.621
+          },
+          "phase2_total_ms": {
+            "mean": 485.539,
+            "median": 494.919,
+            "p95": 573.711
+          },
+          "e2e_total_ms": {
+            "mean": 2823.71,
+            "median": 2854.006,
+            "p95": 4276.658
+          }
+        }
+      },
+      "paired_ttft_savings_ms": {
+        "m5a_vs_rag": {
+          "mean": 135.149,
+          "ci95_lo": 126.969,
+          "ci95_hi": 144.148,
+          "median_speedup_x": 1.861
+        },
+        "m5a_vs_hm4": {
+          "mean": -12.306,
+          "ci95_lo": -17.433,
+          "ci95_hi": -7.025,
+          "median_speedup_x": 0.927
+        }
+      }
+    }
+  },
+  "milestone_5_livingbench_phlo": {
+    "main_evaluation": {
+      "benchmark": "LivingBench-Phlo",
+      "n_chunks": 66,
+      "n_zrk3_pages": 217,
+      "zrk3_bytes": 231161856,
+      "n_tasks": 80,
+      "doc_prior_cfg": {
+        "top_k_docs": 2,
+        "max_mount_pages": 8,
+        "b0": 2.5,
+        "tau_r": 0.5,
+        "abstention_lex_thr": 25
+      },
+      "prefill_q8_tensor_core_parity": {
+        "logit_rms_vs_step_q8": 0.02043142,
+        "logit_max_abs_vs_step_q8": 0.08916759,
+        "argmax_match": true
+      },
+      "bitemporal_live_supersession_timing": {
+        "n_updates": 8,
+        "in_place_edge_flip_mean_us": 0.031,
+        "bank_append_plus_index_mean_ms": 5.0465,
+        "bank_append_plus_index_median_ms": 5.5724,
+        "bank_append_plus_index_max_ms": 6.6447,
+        "raw_text_prefill_compile_mean_ms": 142.21
+      },
+      "unrelated_quietness_audit": {
+        "n": 20,
+        "disabled_k0_max_abs_logit_diff": 0,
+        "router_abstained": 18,
+        "router_abstention_rate": 0.9,
+        "gated_mean_vocab_kl": 0.006711,
+        "forced_mount_mean_vocab_kl": 0.034988,
+        "forced_mount_hits": 20,
+        "forced_mount_acc": 1.0
+      },
+      "systems": {
+        "Base_NoMem": {
+          "memory_60_hits": 2,
+          "memory_60_acc": 0.0333,
+          "all_80_hits": 22,
+          "all_80_acc": 0.275,
+          "memory_60_ttft_ms_median": 230.6,
+          "overall_ttft_ms_median": 224.7,
+          "overall_total_ms_median": 757.83,
+          "by_mode": {
+            "multi_doc_qa": {
+              "hits": 0,
+              "n": 28,
+              "acc": 0.0,
+              "ret_hits": 0,
+              "ret_recall": 0.0,
+              "ttft_ms_median": 220.86,
+              "total_ms_median": 633.81
+            },
+            "bitemporal_current": {
+              "hits": 0,
+              "n": 8,
+              "acc": 0.0,
+              "ret_hits": 0,
+              "ret_recall": 0.0,
+              "ttft_ms_median": 246.17,
+              "total_ms_median": 841.3
+            },
+            "bitemporal_audit": {
+              "hits": 1,
+              "n": 8,
+              "acc": 0.125,
+              "ret_hits": 0,
+              "ret_recall": 0.0,
+              "ttft_ms_median": 254.25,
+              "total_ms_median": 823.7
+            },
+            "situation_recall": {
+              "hits": 1,
+              "n": 16,
+              "acc": 0.0625,
+              "ret_hits": 0,
+              "ret_recall": 0.0,
+              "ttft_ms_median": 222.99,
+              "total_ms_median": 903.44
+            },
+            "unrelated_quietness": {
+              "hits": 20,
+              "n": 20,
+              "acc": 1.0,
+              "ret_hits": 0,
+              "ret_recall": 0.0,
+              "ttft_ms_median": 216.71,
+              "total_ms_median": 592.75
+            }
+          }
+        },
+        "Real_RAG_Prefill": {
+          "memory_60_hits": 47,
+          "memory_60_acc": 0.7833,
+          "all_80_hits": 67,
+          "all_80_acc": 0.8375,
+          "memory_60_ttft_ms_median": 342.14,
+          "overall_ttft_ms_median": 322.46,
+          "overall_total_ms_median": 857.68,
+          "by_mode": {
+            "multi_doc_qa": {
+              "hits": 25,
+              "n": 28,
+              "acc": 0.8929,
+              "ret_hits": 28,
+              "ret_recall": 1.0,
+              "ttft_ms_median": 319.85,
+              "total_ms_median": 808.7
+            },
+            "bitemporal_current": {
+              "hits": 6,
+              "n": 8,
+              "acc": 0.75,
+              "ret_hits": 8,
+              "ret_recall": 1.0,
+              "ttft_ms_median": 380.38,
+              "total_ms_median": 998.77
+            },
+            "bitemporal_audit": {
+              "hits": 6,
+              "n": 8,
+              "acc": 0.75,
+              "ret_hits": 8,
+              "ret_recall": 1.0,
+              "ttft_ms_median": 376.32,
+              "total_ms_median": 982.21
+            },
+            "situation_recall": {
+              "hits": 10,
+              "n": 16,
+              "acc": 0.625,
+              "ret_hits": 16,
+              "ret_recall": 1.0,
+              "ttft_ms_median": 377.33,
+              "total_ms_median": 1084.13
+            },
+            "unrelated_quietness": {
+              "hits": 20,
+              "n": 20,
+              "acc": 1.0,
+              "ret_hits": 0,
+              "ret_recall": 0.0,
+              "ttft_ms_median": 229.66,
+              "total_ms_median": 489.42
+            }
+          }
+        },
+        "Old_HM4_Uniform": {
+          "memory_60_hits": 28,
+          "memory_60_acc": 0.4667,
+          "all_80_hits": 48,
+          "all_80_acc": 0.6,
+          "memory_60_ttft_ms_median": 348.87,
+          "overall_ttft_ms_median": 337.93,
+          "overall_total_ms_median": 915.35,
+          "by_mode": {
+            "multi_doc_qa": {
+              "hits": 17,
+              "n": 28,
+              "acc": 0.6071,
+              "ret_hits": 28,
+              "ret_recall": 1.0,
+              "ttft_ms_median": 337.93,
+              "total_ms_median": 853.89
+            },
+            "bitemporal_current": {
+              "hits": 2,
+              "n": 8,
+              "acc": 0.25,
+              "ret_hits": 8,
+              "ret_recall": 1.0,
+              "ttft_ms_median": 363.36,
+              "total_ms_median": 962.4
+            },
+            "bitemporal_audit": {
+              "hits": 5,
+              "n": 8,
+              "acc": 0.625,
+              "ret_hits": 7,
+              "ret_recall": 0.875,
+              "ttft_ms_median": 373.88,
+              "total_ms_median": 998.23
+            },
+            "situation_recall": {
+              "hits": 4,
+              "n": 16,
+              "acc": 0.25,
+              "ret_hits": 13,
+              "ret_recall": 0.8125,
+              "ttft_ms_median": 318.42,
+              "total_ms_median": 960.78
+            },
+            "unrelated_quietness": {
+              "hits": 20,
+              "n": 20,
+              "acc": 1.0,
+              "ret_hits": 0,
+              "ret_recall": 0.0,
+              "ttft_ms_median": 307.37,
+              "total_ms_median": 892.1
+            }
+          }
+        },
+        "H_M5a_MemEngine_v2": {
+          "memory_60_hits": 46,
+          "memory_60_acc": 0.7667,
+          "all_80_hits": 66,
+          "all_80_acc": 0.825,
+          "memory_60_ttft_ms_median": 237.78,
+          "overall_ttft_ms_median": 233.14,
+          "overall_total_ms_median": 841.95,
+          "by_mode": {
+            "multi_doc_qa": {
+              "hits": 25,
+              "n": 28,
+              "acc": 0.8929,
+              "ret_hits": 28,
+              "ret_recall": 1.0,
+              "ttft_ms_median": 224.83,
+              "total_ms_median": 799.75
+            },
+            "bitemporal_current": {
+              "hits": 3,
+              "n": 8,
+              "acc": 0.375,
+              "ret_hits": 8,
+              "ret_recall": 1.0,
+              "ttft_ms_median": 269.2,
+              "total_ms_median": 867.74
+            },
+            "bitemporal_audit": {
+              "hits": 6,
+              "n": 8,
+              "acc": 0.75,
+              "ret_hits": 8,
+              "ret_recall": 1.0,
+              "ttft_ms_median": 277.8,
+              "total_ms_median": 900.41
+            },
+            "situation_recall": {
+              "hits": 12,
+              "n": 16,
+              "acc": 0.75,
+              "ret_hits": 16,
+              "ret_recall": 1.0,
+              "ttft_ms_median": 236.36,
+              "total_ms_median": 899.83
+            },
+            "unrelated_quietness": {
+              "hits": 20,
+              "n": 20,
+              "acc": 1.0,
+              "ret_hits": 0,
+              "ret_recall": 0.0,
+              "ttft_ms_median": 214.13,
+              "total_ms_median": 452.16
+            }
+          }
+        }
+      }
+    },
+    "multipage_doc_prior_mechanistic_diagnostic": {
+      "source_log": "m5a_lb_diag (task-225.log) & initial run (task-200.log)",
+      "per_page_bayes_exact_prefillQ_mem60": {
+        "hits": 16,
+        "n": 60,
+        "acc": 0.2667
+      },
+      "doc_prior_bayes_exact_stepAllQ_mem60": {
+        "hits": 4,
+        "n": 60,
+        "acc": 0.0667
+      },
+      "doc_prior_logpi_b25_prefillQ_only_mem60": {
+        "hits": 38,
+        "n": 60,
+        "acc": 0.6333
+      },
+      "doc_prior_logpi_b25_stepTail12_mem60": {
+        "hits": 44,
+        "n": 60,
+        "acc": 0.7333
+      },
+      "doc_prior_logpi_b25_stepAllQ_mem60": {
+        "hits": 49,
+        "n": 60,
+        "acc": 0.8167
+      },
+      "doc_prior_logpi_b25_tensor_core_prefill_q8_mem60": {
+        "hits": 46,
+        "n": 60,
+        "acc": 0.7667
+      }
+    }
+  }
+}

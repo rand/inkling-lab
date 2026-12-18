@@ -1,0 +1,36 @@
+{
+  "milestone": "M1_zrk3_q8_parity_and_microbench",
+  "zrk3_file_bytes": 3408805888,
+  "zrk3_file_gib": 3.1747,
+  "zrk3_pages": 3200,
+  "zrk3_pack_wall_s": 0.000,
+  "zrk3_mmap_nocopy_open_ms": 0.290,
+  "gate_1a_exact_zero_parity": {
+    "k0_max_abs_logit_diff": 0,
+    "masked_k8_dispatch_max_abs_logit_diff": 0,
+    "split_3cb_pass0_to_pass2_max_abs_logit_diff": 0,
+    "exact_token_match_16_steps": true
+  },
+  "gate_1b_q8_direct_vs_fp16_ref": {
+    "k_pages": 8,
+    "attn_output_max_abs_err": 1.871824e-3,
+    "attn_output_rms_err": 1.528028e-4,
+    "step0_logits_max_abs_err": 7.896423e-4,
+    "step0_logits_rms_err": 1.370934e-4,
+    "step0_argmax_match": true,
+    "seeded_16_step_exact_tok_matches": 16,
+    "argmax_16_step_matches": 16
+  },
+  "gate_1c_moe_routing_isolation_k8": {
+    "all_pass_uniform": {"pass0_flip": 0.039931, "pass1_flip": 0.102865, "pass2_coda_flip": 0.111979, "max_dlogit": 10.9253},
+    "surgical_p2coda_uniform": {"pass0_flip": 0.000000, "pass1_flip": 0.000000, "pass2_coda_flip": 0.027778, "max_dlogit": 4.5011},
+    "surgical_p2coda_sinkrealloc": {"pass0_flip": 0.000000, "pass1_flip": 0.000000, "pass2_coda_flip": 0.000868, "max_dlogit": 0.8611}
+  },
+  "gate_1d_interleaved_abab_mount_and_decode": [
+    {"k": 1, "zrk2_warm_ms": {"mean": 0.8416, "median": 0.8406, "p95": 0.8508}, "zrk3_zerocopy_warm_ms": {"mean": 0.00009, "median": 0.00004, "p95": 0.00038}, "warm_speedup_x": 20014.9, "zrk2_cold_ms": {"mean": 1.068, "median": 1.045, "p95": 1.280}, "zrk3_cold_all_ms": {"mean": 0.045, "median": 0.037, "p95": 0.142}, "zrk3_cold_surgical_ms": {"mean": 0.016, "median": 0.016, "p95": 0.039}, "cold_all_speedup_x": 28.56, "cold_surgical_speedup_x": 67.05, "decode_ms_per_tok": {"k0_base": 15.076, "q8_all_pass": 15.087, "q8_surgical_p2coda": 15.254, "q8_3cb_pass0_to_pass2": 15.137}},
+    {"k": 4, "zrk2_warm_ms": {"mean": 3.4934, "median": 3.4754, "p95": 3.7095}, "zrk3_zerocopy_warm_ms": {"mean": 0.00010, "median": 0.00013, "p95": 0.00025}, "warm_speedup_x": 27803.3, "zrk2_cold_ms": {"mean": 4.362, "median": 4.300, "p95": 4.919}, "zrk3_cold_all_ms": {"mean": 0.193, "median": 0.175, "p95": 0.439}, "zrk3_cold_surgical_ms": {"mean": 0.065, "median": 0.055, "p95": 0.156}, "cold_all_speedup_x": 24.55, "cold_surgical_speedup_x": 78.71, "decode_ms_per_tok": {"k0_base": 15.007, "q8_all_pass": 15.392, "q8_surgical_p2coda": 14.509, "q8_3cb_pass0_to_pass2": 14.465}},
+    {"k": 8, "zrk2_warm_ms": {"mean": 6.7610, "median": 6.7738, "p95": 6.8037}, "zrk3_zerocopy_warm_ms": {"mean": 0.00017, "median": 0.00017, "p95": 0.00033}, "warm_speedup_x": 40806.0, "zrk2_cold_ms": {"mean": 8.420, "median": 8.410, "p95": 8.574}, "zrk3_cold_all_ms": {"mean": 0.386, "median": 0.345, "p95": 0.730}, "zrk3_cold_surgical_ms": {"mean": 0.152, "median": 0.154, "p95": 0.278}, "cold_all_speedup_x": 24.39, "cold_surgical_speedup_x": 54.43, "decode_ms_per_tok": {"k0_base": 13.765, "q8_all_pass": 13.659, "q8_surgical_p2coda": 13.929, "q8_3cb_pass0_to_pass2": 13.633}},
+    {"k": 16, "zrk2_warm_ms": {"mean": 14.7489, "median": 15.2482, "p95": 16.0101}, "zrk3_zerocopy_warm_ms": {"mean": 0.00017, "median": 0.00017, "p95": 0.00042}, "warm_speedup_x": 91306.6, "zrk2_cold_ms": {"mean": 18.473, "median": 18.611, "p95": 20.855}, "zrk3_cold_all_ms": {"mean": 0.867, "median": 0.799, "p95": 1.516}, "zrk3_cold_surgical_ms": {"mean": 0.332, "median": 0.302, "p95": 0.598}, "cold_all_speedup_x": 23.29, "cold_surgical_speedup_x": 61.68, "decode_ms_per_tok": {"k0_base": 14.098, "q8_all_pass": 14.262, "q8_surgical_p2coda": 14.340, "q8_3cb_pass0_to_pass2": 13.858}},
+    {"k": 32, "zrk2_warm_ms": {"mean": 27.0434, "median": 27.0482, "p95": 27.1397}, "zrk3_zerocopy_warm_ms": {"mean": 0.00035, "median": 0.00042, "p95": 0.00054}, "warm_speedup_x": 64863.7, "zrk2_cold_ms": {"mean": 34.074, "median": 34.007, "p95": 35.104}, "zrk3_cold_all_ms": {"mean": 1.806, "median": 1.742, "p95": 2.664}, "zrk3_cold_surgical_ms": {"mean": 0.677, "median": 0.685, "p95": 0.909}, "cold_all_speedup_x": 19.53, "cold_surgical_speedup_x": 49.66, "decode_ms_per_tok": {"k0_base": 13.805, "q8_all_pass": 13.336, "q8_surgical_p2coda": 13.110, "q8_3cb_pass0_to_pass2": 13.379}}
+  ]
+}

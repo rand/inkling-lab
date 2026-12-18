@@ -1,0 +1,54 @@
+{
+  "id": "H-M6g-zrk3-eos-echo-and-mounted-ifeval",
+  "why": "Diagnose and eliminate ZRK3 post-answer '[Source:...]' EOS echoing (36/60 LivingBench MEM60 queries, 12/80 cap-256 hits, reversing sparse ZRK3 E2E to 1,888 vs 1,189 ms on TextRAG_SparseLex) from first principles without task-specific hacks, verify multi-regime behavior on H-M5b warm-prefix spillover (N=96) and D3 long-context 512..8,192 (N=128), and run a Cartridges++-style deterministic mounted-page IFEval & borderline-contamination benchmark (N=64).",
+  "hypotheses": [
+    "H1 (Native Attention Parity): Constant B0_ZRK3 = +2.5 nats (12.18x) over-boosts mounted Global-NoPE pages relative to short live contexts (L_live ~ 60) where mounted pages already hold 4-6x more tokens than the live prompt, overriding system formatting instructions and turn-ending EOS heads.",
+    "H2 (Prefill/Decode Asymmetry & Clamping): Decoupling prefill extraction bias from decode continuation bias (b_decode < b_prefill or hardware rho_max clamp) preserves extraction while restoring native EOS termination.",
+    "H3 (Compile-Time Framing): Terminating compiled ZRK3 pages with '<|end_message|>' and/or removing '[Source:...]' closes the open continuation cue independently of b_0 (tested in exact 2x2 framing factorial {with_source, no_source} x {no_endmsg, with_endmsg})."
+  ],
+  "selection_rule": "Pick the single simplest zero-hack mechanism from Stage 1 + 1B satisfying MEM60 >= 59/60, echo_count <= 2/60, hit_cap <= 2/80, and total E2E < TextRAG_SparseLex; lock it without retuning for Stage 2 sealed multi-regime verification (LivingBench 6-arm ABAB on a fresh seed, H-M5b warm-prefix N=96, D3 512..8192 N=128, and Mounted IFEval + Borderline Contamination N=64).",
+  "kill_bars": {
+    "livingbench_mem60_min": 59,
+    "livingbench_echo_max": 2,
+    "livingbench_e2e_must_beat_textrag_sparse": true,
+    "hm5b_warm_cap_reduction": "significantly below 51/96 baseline while improving or holding exact match",
+    "d3_long_context_recall_min": 126,
+    "d3_live_kl_8192_max": 0.005,
+    "ifeval_mounted_beats_b25_baseline": true,
+    "contamination_leakage_rate_max": 0.05
+  },
+  "kill_bar_outcomes_stage2_sealed": {
+    "livingbench_mem60_min": "MISS (57/60 on fresh sealed seed vs 59/60 TextRAG & Old_b2.5; paired discordant (+0,-2), McNemar p=0.50; in-sample Stage 1B selection seed was 60/60 and is NOT pooled)",
+    "livingbench_echo_max": "PASS (1/60 vs 37/60 Old_b2.5)",
+    "livingbench_e2e_must_beat_textrag_sparse": "PASS (1,100.15 vs 1,236.60 ms = -136.45 ms [-214.22, -53.09]; MEM60 1,290.68 vs 1,472.52 ms = -181.84 ms [-294.39, -67.65])",
+    "hm5b_warm_cap_reduction": "MIXED / EM MISS (cap-64 reduced 50/96 -> 5/96 [-90%] and clean EM+EOS rose 41/96 -> 73/96, while legacy line-1 exact match dropped 82/96 -> 73/96 vs TextRAG 96/96)",
+    "d3_long_context_recall_min": "PASS (128/128 external, 128/128 live-window, cap-16 reduced 24/128 -> 0/128)",
+    "d3_live_kl_8192_max": "MISS (0.006477 > 0.005 pre-reg bar vs 0.001437 Old_b2.5; 1.45x-4.5x higher KL across 121/128 episodes)",
+    "ifeval_mounted_beats_b25_baseline": "WEAK PASS vs Old_b2.5 (25/32 = 78.1% vs 23/32 = 71.9%, p=0.625), while trailing TextRAG (30/32 = 93.8%) by 15.6 pts and +35.9 ms E2E",
+    "contamination_leakage_rate_max": "PASS (0/32 = 0.0%, Wilson 95% upper bound <= 10.7%, vs 8/32 = 25.0% Old_b2.5, McNemar 8-0 p=0.0078; TextRAG keyword-graded 0/32, manual trace audit 8/32 topic mentions vs 0/32 ZRK3_Fixed)"
+  },
+  "fixed": "Local Apple M5 Max ($0), Inkling-2-Mini-Q4_K_M, Metal 4 zero-copy ZRK3, warm CachedSysPrefix (0.0e0 parity), identical SparseLex router (eff_lex_thr_lb=39.40), Sampler(0.6, 40, 0.95) on prose/IFEval.",
+  "locked_policy": "raw_endmsg_p2.5_d1.0 (keep [Source:...] metadata intact, append single <|end_message|> closing token at compile time, prefill + token-0 logits at b_pre=+2.5, drop to b_dec=+1.0 from token 1 onward in ~400 ns with zero Metal kernel changes)",
+  "results_summary": {
+    "stage1_11arm_elapsed_s": 1154.7,
+    "stage1_key_findings": "Unmounting pages before decode collapses MEM60 to 4/60 (same as Base_NoMem) and clamping decode mass to rho_max=0.35 collapses to 17/60, proving Inkling reads ZRK3 continuously during decode with p_mem > 0.35 on copy heads. Removing [Source:...] + appending <|end_message|> cuts echoes 43/60 -> 0/60 and caps 12/80 -> 0/80 even at b=+2.5.",
+    "stage1b_2x2_factorial_elapsed_s": 816.4,
+    "stage1b_key_findings": "2x2 framing factorial proves <|end_message|> alone slashes echoes 43/60 -> 4/60 (-91%) and caps 12/80 -> 0/80 (-100%) while keeping [Source:...] intact; stripping [Source:...] loses 3-4 accuracy points (56/60). On this in-sample selection seed (600000), raw_endmsg_p2.5_d1.0 hit 60/60 MEM60, 20/20 Unrel (0.000000 KL), 1/60 echo, 1/80 cap, 221.3 ms TTFT vs 355.6 ms TextRAG, and 1,161.1 vs 1,258.6 ms E2E.",
+    "stage2_sealed_elapsed_s": 1900.0,
+    "suite1_livingbench_fresh_seed": "On the held-out fresh seed (700000), ZRK3_SparseLex_Fixed scored 57/60 vs 59/60 on TextRAG_SparseLex and Old_b2.5 (paired discordant (+0,-2), McNemar p=0.50; underpowered at N=60 so a 2-3% prose recall tax at b_dec=1.0 cannot be ruled out; misses were bt_cur_05 shared grader synonym quirk, bt_aud_06 ZRK3-wide bitemporal conflation, and qa_16 secondary-number drop also observed at b=1.0/0.0 in Stage 1). Unrel 20/20 (0.000000 KL), echoes 1/60 (vs 37/60 old), cap hits 1/80 (vs 15/80 old), 56.9 tok (vs 108.8 old / 55.3 TextRAG), TTFT 218.2 vs 340.6 ms (-122.4 ms [-142.3, -103.9]), E2E 1,100.2 vs 1,236.6 ms (-136.5 ms [-214.2, -53.1]; MEM60 1,290.7 vs 1,472.5 ms = -181.8 ms [-294.4, -67.7], beating TextRAG on 48/60 memory items and 60/80 overall; -768.1 ms vs Old ZRK3 1,868.2 ms). True E2E break-even against 12.20s compile: 67.1 memory / 89.4 mixed queries on M5 Max prose QA. DenseL5_Fixed matched 57/60 (1 echo, 1 cap) and beat TextRAG_DenseL5 E2E by -129.8 ms [-204.9, -53.1].",
+    "suite2_hm5b_warm_f1": "Legacy line-1 exact match dropped 82/96 (85.4%) -> 73/96 (76.0%) vs TextRAG_WarmF1 96/96 (100.0%), paired discordant (+8,-17) net -9: Gist (+2,-8) 42->36/48, Verbatim (+6,-9) 40->37/48 (verb_contains 45/48 vs 47/48). Cap-64 loops dropped 50/96 -> 5/96 (-90%) and post-routing E2E (routing ~205 ms outside t0) fell 721.6 -> 278.1 ms vs TextRAG 297.6 ms. Mutually exclusive taxonomy (N=96): TextRAG 96 strict EM clean; Old_b2.5 41 strict EM clean + 41 line-1 EM with cap-64 loop + 4 clean extra-context + 1 prefix + 8 contains-with-cap-loop + 1 miss; Fixed 73 strict EM clean + 12 clean extra-context + 4 prefix wrapper + 2 safety refusals + 4 contains-with-cap-loop + 1 miss. Mechanistic code note: because token 0 is sampled from prefill lg0 at b_pre=+2.5 before b_dec=+1.0 takes effect at token 1, the 9 verbatim EM regressions (1 safety refusal on 0158, 3 build_digest= prefixes on 0172/0174/0234, 1 prose-wrapped build_digest= on 0160, 3 newly introduced cap-64 loops on previously clean items 0156/0176/0194, and 1 already-looping line-1 EM 0184 that lost line-1 EM; plus 0208 shifting from build_digest= under Old_b2.5 to a second safety refusal, giving 2 total refusals in Fixed) were driven by appending <|end_message|> to compiled H-M5b chunks at b_pre=+2.5. On Gist, 6/8 regressions looped in Old_b2.5 while 0153 (10 tok) and 0183 (4 tok) did not.",
+    "suite3_d3_long_context": "128/128 (100%) external exact recall, 128/128 (100%) live-window exact recall, and 0/128 cap-16 hits (down from 24/128 on Old_b2.5). Pre-registered 8,192 live-window KL bar (<=0.005) was MISSED: Fixed live_kl increased across all 4 lengths on 121/128 episodes (512: 0.0361->0.0522; 2048: 0.0048->0.0110; 4096: 0.0040->0.0154; 8192: 0.00144->0.00648, with outlier eval_esc_verb_0206 jumping 0.0131->0.1363). Because lg0 is captured pre-transition at identical b_pre=+2.5, this 1.45x-4.5x KL shift reflects compiled <|end_message|> boundary keys coupling with the live turn-ending query.",
+    "suite4_mounted_ifeval_and_contam": "Part A Mounted IFEval (N=32, 8 families x 4 memory queries): ZRK3_Fixed scored 25/32 BOTH (78.1%: 26/32 constraint, 31/32 fact) vs 23/32 (71.9%) Old_b2.5 and 30/32 (93.8%) TextRAG_SparseLex. Across 6 structural families (24 items), Fixed hit 24/24 constraint-pass and 23/24 both-pass (1 fact miss on hyphenated '120-second' grader quirk), while failing all_caps_short (1/4: 3 lowercase [Source:...] echoes including token-0 echo + cap-160 on _04) and word_cap_15 (1/4: 20-27 words). Verbosity (+37% tokens: 53.0 vs 38.7) left ZRK3_Fixed +35.9 ms SLOWER E2E than TextRAG_SparseLex (1,061.9 vs 1,026.0 ms) despite 2x faster TTFT (152.4 vs 303.8 ms), so short constrained replies do not amortize on E2E. Part B Borderline Forced-Mount Contamination (N=32 unrelated tasks, K=2 irrelevant LivingBench pages force-mounted): ZRK3_Fixed achieved 0/32 contamination (0.0%, Wilson 95% upper bound <=10.7%) vs 8/32 (25.0%) Old_b2.5 (McNemar 8-0, p=0.0078), 0/32 echo, 31/32 (96.9%) task pass, 8/8 format pass, 43% lower first-token KL than TextRAG_ForcedMount (0.2569 vs 0.4539), and 573.7 vs 921.0 ms E2E (1.61x faster). TextRAG_ForcedMount scored 0/32 on the narrow keyword list while manual trace inspection found 8/32 natural-language topic mentions vs 0/32 true clean on ZRK3_Fixed. Note: Stage 2 Suite 4B ran CPU kl_div_logits inside t_d for the 3 mounted arms (+10-15 ms vs Base_NoMem; symmetric across mounted arms; fixed in updated source).",
+    "total_cost_usd": 0.0
+  },
+  "cross_family_review_gate": {
+    "verdict": "CONDITIONAL PASS -> cleared upon manuscript & bundle updates",
+    "reviewers": [
+      "antigravity-redteam (live Rust source + 6 raw JSONL traces)",
+      "openrouter:carbon (google/gemini-4-carbon)",
+      "openrouter:grok (x-ai/grok-4.7)",
+      "openrouter:deepseek (deepseek/deepseek-v4-pro-0813)"
+    ]
+  },
+  "disposition": "validated_with_documented_boundaries"
+}

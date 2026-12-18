@@ -1,0 +1,37 @@
+{
+  "milestone": "H-M5c Milestone 4: Uncapped Phase-1 (512-tok) test300 Diagnostic (B4 Resolution)",
+  "model": "models/Inkling-2-Mini-Q4_K_M.gguf",
+  "cost_usd": 0.0,
+  "phase1_max_steps": 512,
+  "wall_s": 1271.45,
+  "index_build_s": 2.076,
+  "matched_220tok_reference_from_h_m5a": {
+    "source": "scratch/track_m5a_memengine_v2/m4_test300_and_ablation.json",
+    "phase1_max_steps": 220,
+    "deduced_target_raw_300": 215,
+    "deduced_target_rate_300": 0.7167,
+    "H-M4_Baseline_OldL5_Uniform_raw_300": {"hits_sub": 46, "acc_sub": 0.1533},
+    "H-M5a_BayesPrior_ExactAdapt_raw_300": {"hits_sub": 183, "acc_sub": 0.6100, "hits_strict": 182, "acc_strict": 0.6067, "cond_util": 0.9242, "by_family": {"A_multihop": 0.8700, "B_escalation_pivot": 0.3400, "C_arithmetic_index": 0.6200}},
+    "H-M5a_BayesPrior_LogPi_raw_300": {"hits_sub": 175, "acc_sub": 0.5833, "hits_strict": 173, "acc_strict": 0.5767, "cond_util": 0.8838}
+  },
+  "uncapped_512tok_phase1_diagnostics": {
+    "deduced_300": 230,
+    "deduced_rate_300": 0.7667,
+    "deduced_299": 230,
+    "deduced_rate_299": 0.7692,
+    "deduced_by_220_check": 215,
+    "exceeded_220_count": 46,
+    "hit_512_cap_count": 3,
+    "mean_phase1_toks": 145.0,
+    "by_family": {"A_multihop": {"deduced": 88, "n": 100, "deduced_rate": 0.8800, "exceeded_220": 1, "hit_512": 0}, "B_escalation_pivot": {"deduced": 74, "n": 100, "deduced_rate": 0.7400, "exceeded_220": 39, "hit_512": 2}, "C_arithmetic_index": {"deduced": 68, "n": 100, "deduced_rate": 0.6800, "exceeded_220": 6, "hit_512": 1}}
+  },
+  "retrieval_test300_512cap": {
+    "H-M4_Unwhitened_L5_16tok": {"raw_300": {"n": 300, "r1": 0.2433, "r4": 0.5633, "r8": 0.6300, "mrr": 0.3916}, "clean_299": {"n": 299, "r1": 0.2441, "r4": 0.5652, "r8": 0.6321, "mrr": 0.3929}, "mean_route_ms": 9.382},
+    "Hybrid_WienerP0Cue1_plus_Sparse": {"raw_300": {"n": 300, "r1": 0.6833, "r4": 0.6833, "r8": 0.6933, "mrr": 0.6861}, "clean_299": {"n": 299, "r1": 0.6856, "r4": 0.6856, "r8": 0.6957, "mrr": 0.6884}, "mean_route_ms": 1.635}
+  },
+  "end_to_end_test300_512cap": {
+    "H-M4_Baseline_OldL5_Uniform": {"raw_300": {"hits_sub": 47, "acc_sub": 0.1567, "hits_strict": 47, "acc_strict": 0.1567, "gold_present": 189, "cond_util": 0.2487}, "clean_299": {"hits_sub": 47, "acc_sub": 0.1572, "hits_strict": 47, "acc_strict": 0.1572, "gold_present": 189, "cond_util": 0.2487}, "by_family": {"A_multihop": {"hits": 19, "n": 100, "acc": 0.1900}, "B_escalation_pivot": {"hits": 12, "n": 100, "acc": 0.1200}, "C_arithmetic_index": {"hits": 16, "n": 100, "acc": 0.1600}}, "by_fact_type": {"backup_relay": {"hits": 6, "n": 100, "acc": 0.0600}, "calibration_reagent": {"hits": 33, "n": 100, "acc": 0.3300}, "override_key": {"hits": 8, "n": 100, "acc": 0.0800}}},
+    "H-M5a_BayesPrior_ExactAdapt": {"raw_300": {"hits_sub": 204, "acc_sub": 0.6800, "hits_strict": 197, "acc_strict": 0.6567, "gold_present": 208, "cond_util": 0.9808}, "clean_299": {"hits_sub": 204, "acc_sub": 0.6823, "hits_strict": 197, "acc_strict": 0.6589, "gold_present": 208, "cond_util": 0.9808}, "by_family": {"A_multihop": {"hits": 79, "n": 100, "acc": 0.7900}, "B_escalation_pivot": {"hits": 67, "n": 100, "acc": 0.6700}, "C_arithmetic_index": {"hits": 58, "n": 100, "acc": 0.5800}}, "by_fact_type": {"backup_relay": {"hits": 72, "n": 100, "acc": 0.7200}, "calibration_reagent": {"hits": 64, "n": 100, "acc": 0.6400}, "override_key": {"hits": 68, "n": 100, "acc": 0.6800}}},
+    "H-M5a_BayesPrior_LogPi": {"raw_300": {"hits_sub": 193, "acc_sub": 0.6433, "hits_strict": 187, "acc_strict": 0.6233, "gold_present": 208, "cond_util": 0.9279}, "clean_299": {"hits_sub": 193, "acc_sub": 0.6455, "hits_strict": 187, "acc_strict": 0.6254, "gold_present": 208, "cond_util": 0.9279}, "by_family": {"A_multihop": {"hits": 74, "n": 100, "acc": 0.7400}, "B_escalation_pivot": {"hits": 62, "n": 100, "acc": 0.6200}, "C_arithmetic_index": {"hits": 57, "n": 100, "acc": 0.5700}}, "by_fact_type": {"backup_relay": {"hits": 65, "n": 100, "acc": 0.6500}, "calibration_reagent": {"hits": 60, "n": 100, "acc": 0.6000}, "override_key": {"hits": 68, "n": 100, "acc": 0.6800}}}
+  }
+}

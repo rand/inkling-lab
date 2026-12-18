@@ -1,0 +1,17 @@
+{
+  "id": "H-A3-and-H-COST-m5-cache-ceiling",
+  "why": "Measure exact attainable Global-NoPE edit recovery vs 40-visit SWA staircase across 4 deduction conditions, single-reader 3x3 cross-pass compatibility + simultaneous pass-2 sharing, T=10 signed controller dynamics, and M5 perfect-proposal SoloSpec ceiling.",
+  "metric": "Fail-closed 0.0 self-patch & poisoned-invisible-SWA diff; clean B0/B1 >=95%; exact recovery + R_repair; 3x3 selectivity (+/-10pp vs <=2pp joint pass-2 sharing); H-COST ceiling >=1.15x.",
+  "fixed": "manifold M5 Max, patched track1a_n10_diag erisinky_t3 (24/24 LoopSpec first_pos & !255 parity), max_passes=10, exact token-aligned 40 pairs x 3 questions.",
+  "next": "Promote to H-M2 (300-edit mutable .zrk + late-V delta compiler), H-M2C (U^3=I 3-world mux / 2x global compression), H-M4 (disjoint MemoryBank), and gate Modal H-M3T on H-COST.",
+  "actual_manifest": {
+    "binary_sha256": "a6ec00e6cff9fdb4ae30ff09baa8fb0c47cbce9b91c5f2043932bf14ab6e1522",
+    "pairs_sha256": "6dc9238611d99907c45f14cb53becda0a99ac5bb2086da9d2f13e1f6e59e381e",
+    "model_path": "models/Inkling-2-Mini-Q4_K_M.gguf",
+    "model_bytes": 17478094048,
+    "min_expected_events": 120
+  },
+  "disposition": "measured",
+  "elapsed_sec": 696.81,
+  "completed_note": "All 3 parts (1,200 Part 1 trials, 600 Part 2 cross-pass trials, 10 Part 3 T=10 gate traces) plus 7-row H-COST ceiling table finished with 0.0e0 self-patch, poisoned-SWA, and external-all8 wiring parity."
+}

@@ -1,0 +1,16 @@
+{
+  "doc_len_tokens": 30881,
+  "n_edits": 300,
+  "t_prefill_32k_ms": 16807.51,
+  "stale_check_30": 26,
+  "dir_ok": 222,
+  "dir_acc": 0.7400,
+  "dir_margin_pos": 260,
+  "nbr_causal_flips": 4,
+  "nbr_ok_after": 283,
+  "t_install_ms": {"p50": 0.3174, "p95": 0.3540, "max": 0.4881},
+  "t_edit_ms": {"p50": 328.29, "p95": 348.21, "max": 370.64},
+  "t_useful_ms": {"p50": 596.73, "p95": 625.08, "max": 678.31},
+  "speedup_install_vs_prefill_x": 52950.9,
+  "speedup_edit_vs_prefill_x": 51.2
+}

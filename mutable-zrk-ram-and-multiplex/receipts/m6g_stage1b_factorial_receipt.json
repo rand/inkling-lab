@@ -1,0 +1,17 @@
+{
+  "experiment": "H_M6g_Stage1B_2x2_Framing_and_DecodeBias_SweetSpot",
+  "model": "Inkling-2-Mini-Q4_K_M.gguf",
+  "cost_usd": 0.0,
+  "elapsed_s": 816.4,
+  "compile_s": {"raw_noend": 9.50, "raw_endmsg": 9.80, "clean_noend": 10.79, "clean_endmsg": 12.52},
+  "arms": {
+    "TextRAG_SparseLex": {"mem_pass": 59, "mem_n": 60, "unrel_pass": 20, "unrel_n": 20, "echo_mem": 0, "hit_cap": 1, "hit_cap_fail": 0, "mean_gen_toks_all": 55.95, "mean_gen_toks_mem": 66.85, "ttft_all_ms": 355.56, "ttft_mem_ms": 421.73, "e2e_all_ms": 1258.61, "e2e_mem_ms": 1512.45, "ood_kl_mean": 0.000000, "misses": ["bt_aud_08"]},
+    "ZRK3_raw_endmsg_b2.5": {"mem_pass": 57, "mem_n": 60, "unrel_pass": 20, "unrel_n": 20, "echo_mem": 4, "hit_cap": 0, "hit_cap_fail": 0, "mean_gen_toks_all": 62.39, "mean_gen_toks_mem": 75.43, "ttft_all_ms": 223.42, "ttft_mem_ms": 244.61, "e2e_all_ms": 1205.61, "e2e_mem_ms": 1437.00, "ood_kl_mean": 0.000000, "misses": ["qa_28", "bt_aud_06", "bt_aud_08"]},
+    "ZRK3_clean_noend_b2.5": {"mem_pass": 56, "mem_n": 60, "unrel_pass": 20, "unrel_n": 20, "echo_mem": 0, "hit_cap": 1, "hit_cap_fail": 0, "mean_gen_toks_all": 66.25, "mean_gen_toks_mem": 80.58, "ttft_all_ms": 232.34, "ttft_mem_ms": 256.96, "e2e_all_ms": 1295.88, "e2e_mem_ms": 1558.53, "ood_kl_mean": 0.000000, "misses": ["qa_19", "bt_cur_03", "bt_aud_06", "bt_aud_08"]},
+    "ZRK3_raw_endmsg_p2.5_d1.0": {"mem_pass": 60, "mem_n": 60, "unrel_pass": 20, "unrel_n": 20, "echo_mem": 1, "hit_cap": 1, "hit_cap_fail": 0, "mean_gen_toks_all": 60.11, "mean_gen_toks_mem": 72.40, "ttft_all_ms": 221.33, "ttft_mem_ms": 242.03, "e2e_all_ms": 1161.12, "e2e_mem_ms": 1381.29, "ood_kl_mean": 0.000000, "misses": []},
+    "ZRK3_clean_b1.5": {"mem_pass": 55, "mem_n": 60, "unrel_pass": 20, "unrel_n": 20, "echo_mem": 0, "hit_cap": 1, "hit_cap_fail": 0, "mean_gen_toks_all": 63.75, "mean_gen_toks_mem": 77.25, "ttft_all_ms": 217.68, "ttft_mem_ms": 237.01, "e2e_all_ms": 1206.73, "e2e_mem_ms": 1440.87, "ood_kl_mean": 0.000000, "misses": ["bt_cur_03", "bt_aud_06", "bt_aud_08", "sit_04", "sit_05"]},
+    "ZRK3_clean_b1.0": {"mem_pass": 56, "mem_n": 60, "unrel_pass": 20, "unrel_n": 20, "echo_mem": 0, "hit_cap": 0, "hit_cap_fail": 0, "mean_gen_toks_all": 60.14, "mean_gen_toks_mem": 72.43, "ttft_all_ms": 222.46, "ttft_mem_ms": 244.82, "e2e_all_ms": 1161.39, "e2e_mem_ms": 1382.82, "ood_kl_mean": 0.000000, "misses": ["bt_cur_03", "bt_aud_06", "bt_aud_08", "sit_04"]},
+    "ZRK3_clean_p2.5_d1.0": {"mem_pass": 55, "mem_n": 60, "unrel_pass": 20, "unrel_n": 20, "echo_mem": 0, "hit_cap": 2, "hit_cap_fail": 0, "mean_gen_toks_all": 64.83, "mean_gen_toks_mem": 78.68, "ttft_all_ms": 220.82, "ttft_mem_ms": 242.97, "e2e_all_ms": 1226.18, "e2e_mem_ms": 1471.38, "ood_kl_mean": 0.000000, "misses": ["bt_cur_03", "bt_aud_06", "bt_cur_07", "bt_aud_08", "sit_05"]},
+    "ZRK3_clean_p2.5_d0.5": {"mem_pass": 55, "mem_n": 60, "unrel_pass": 20, "unrel_n": 20, "echo_mem": 0, "hit_cap": 0, "hit_cap_fail": 0, "mean_gen_toks_all": 57.05, "mean_gen_toks_mem": 68.32, "ttft_all_ms": 214.60, "ttft_mem_ms": 234.38, "e2e_all_ms": 1098.58, "e2e_mem_ms": 1300.63, "ood_kl_mean": 0.000000, "misses": ["bt_cur_03", "bt_aud_08", "sit_04", "sit_05", "sit_07"]}
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "M6G-C1",
+    "file": "m6g_stage1_ablation.rs",
+    "name": "LB_MAX_NEW",
+    "value": 256,
+    "status": "SORRY",
+    "note": "Identical decode_256 cap to m6f_unified_8arm_bench.rs; hit_cap_count and hit_cap_fail_count logged explicitly per arm."
+  },
+  {
+    "id": "M6G-C2",
+    "file": "m6g_stage2_sealed_eval.rs",
+    "name": "HM5B_MAX_NEW",
+    "value": 64,
+    "status": "SORRY",
+    "note": "Identical max_new=64 cap to m6a_d1_symmetric_bench.rs warm-prefix H-M5b comparison."
+  },
+  {
+    "id": "M6G-C3",
+    "file": "m6g_stage2_sealed_eval.rs",
+    "name": "IFEVAL_MAX_NEW",
+    "value": 160,
+    "status": "SORRY",
+    "note": "Generous 160-token cap for concise constrained outputs and unrelated short math/logic answers; hit_cap logged explicitly."
+  }
+]
