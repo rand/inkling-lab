@@ -1,0 +1,11 @@
+[inkling] loaded Inkling-2-Mini-Q4_K_M.gguf (16.3 GiB mapped, 75.6 MiB params, loops=3/10 varloop=false slots=132) in 89.75ms
+[inkling] warmed 16.3 GiB of weights in 169ms
+[Stage 0 Unified BI Gate: verify(t=1) vs verify(t=8)] argmax=8/8 | max_kl=0.000000 | max_logit_diff=0.000000 | 8x(t=1)=194.1ms vs 1x(t=8)=47.7ms (4.07x)
+
+=== DOC-358 PHASE C v3 UNIFIED BATCH-INVARIANT (t=1..8 layer_b, max_new=320) [greedy_T0_unified_bi] ===
+  E0a_unmounted_bank    (n=10, tok=319.0) | Cold_BI=8031.7ms | PrefixReb=2512.7ms ( 3.20x, reuse=100.0%, ex=10/10) | TwoPhase=2557.3ms ( 3.14x, reuse=100.0% [suf= 0.0%], ex=10/10) | stale=0/0
+  E0b_mounted_distract  (n=10, tok=319.1) | Cold_BI=7963.2ms | PrefixReb=7892.2ms ( 1.01x, reuse=  3.2%, ex=10/10) | TwoPhase=7730.9ms ( 1.03x, reuse=  6.5% [suf= 3.3%], ex=10/10) | stale=0/0
+  E1_tail_num_edit      (n= 9, tok=312.7) | Cold_BI=7903.5ms | PrefixReb=6707.9ms ( 1.18x, reuse= 21.9%, ex= 9/ 9) | TwoPhase=6619.5ms ( 1.19x, reuse= 26.0% [suf= 4.1%], ex= 9/ 9) | stale=0/0
+  E2_early_num_edit     (n= 9, tok=320.0) | Cold_BI=7970.0ms | PrefixReb=7675.9ms ( 1.04x, reuse=  8.1%, ex= 9/ 9) | TwoPhase=7436.8ms ( 1.07x, reuse= 14.7% [suf= 6.6%], ex= 9/ 9) | stale=0/0
+  E3_rewrite_revoke     (n=10, tok=317.6) | Cold_BI=7911.8ms | PrefixReb=7951.1ms ( 1.00x, reuse=  1.5%, ex=10/10) | TwoPhase=7972.6ms ( 0.99x, reuse=  4.0% [suf= 2.5%], ex=10/10) | stale=0/0
+[DOC-358 PHASE C v3 UNIFIED BI COMPLETE in 1104.9s]

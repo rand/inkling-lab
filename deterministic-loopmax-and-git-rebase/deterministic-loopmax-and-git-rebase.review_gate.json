@@ -1,0 +1,94 @@
+{
+  "slug": "deterministic-loopmax-and-git-rebase",
+  "target_state": "SHIPPED",
+  "reviewed_at_utc": "2026-12-23T17:42:00Z",
+  "reviewers": [
+    "antigravity-redteam",
+    "fresh-eyes-close-reader",
+    "abel"
+  ],
+  "primary_sources_inspected": [
+    "staged_bundles/deterministic-loopmax-and-git-rebase/receipts/doc358_phase_ab_tbik_v6_receipt.json",
+    "staged_bundles/deterministic-loopmax-and-git-rebase/receipts/doc358_phase_ab_tbik_v5_receipt.json",
+    "staged_bundles/deterministic-loopmax-and-git-rebase/receipts/doc358_phase_ab_tbik_v4_receipt.json",
+    "staged_bundles/deterministic-loopmax-and-git-rebase/receipts/probe_doc358_first_diff_gb10.log",
+    "staged_bundles/deterministic-loopmax-and-git-rebase/receipts/m3q_gb10_block_cost_receipt.json",
+    "staged_bundles/deterministic-loopmax-and-git-rebase/receipts/per_prompt_timings.jsonl",
+    "staged_bundles/deterministic-loopmax-and-git-rebase/receipts/doc358_phase_c_git_rebase_receipt.json",
+    "staged_bundles/deterministic-loopmax-and-git-rebase/receipts/doc358_phase_c_v2_long_horizon_receipt.json",
+    "staged_bundles/deterministic-loopmax-and-git-rebase/receipts/doc358_phase_c_v2_long_horizon_b8_receipt.json",
+    "staged_bundles/deterministic-loopmax-and-git-rebase/receipts/doc358_phase_c_v3_unified_bi_receipt.json",
+    "staged_bundles/deterministic-loopmax-and-git-rebase/receipts/doc358_phase_c_v3_stochastic_receipt.json",
+    "staged_bundles/deterministic-loopmax-and-git-rebase/receipts/git_rebase_v3_unified_bi.log",
+    "staged_bundles/deterministic-loopmax-and-git-rebase/receipts/git_rebase_v3_stochastic.log",
+    "staged_bundles/deterministic-loopmax-and-git-rebase/scripts/tbik_triton.py",
+    "staged_bundles/deterministic-loopmax-and-git-rebase/scripts/run_doc358_tbik_v6.py",
+    "staged_bundles/deterministic-loopmax-and-git-rebase/scripts/probe_doc358_first_diff.py",
+    "staged_bundles/deterministic-loopmax-and-git-rebase/scripts/doc358_phase_c_v3_unified_bi.rs",
+    "staged_bundles/deterministic-loopmax-and-git-rebase/scripts/verify_doc358_claims.py",
+    "staged_bundles/deterministic-loopmax-and-git-rebase/generate_figures.py",
+    "content/research/deterministic-loopmax-and-git-rebase.mdx",
+    "content/marginalia/deterministic-loopmax-and-git-rebase.json"
+  ],
+  "intent_and_end_to_end_utility": "This standalone systems paper establishes batch-invariant speculative verification across two independent hardware stacks (Blackwell GB10 sm_121 Triton on 35B Looped-Qwen4-35B-A3B-FP8 and Apple Silicon M5 Max Metal 4 on Inkling-2-Mini Q4_K_M) and pairs it with exact two-stage LoopMax composition and maximal-coupling speculative reasoning rebase ('Git-Rebase'). On 72-visit Looped-Qwen4, forensic bisection isolated the final 0.57 logit gap in TBIK v5 strictly to eager PyTorch mean(-1) inside grouped hyper-connection RMSNorm (hc_norm, group_size=2048, 1.192e-7 FP32 shift at M>=3). Replacing it with a 1-CTA-per-(row, group) Triton kernel closed verify-vs-AR drift to exact 0.000000 (KL=0.000000, 100% argmax) across K in {1,2,3,5,7,15}, lifting 128-token greedy parity across 12 held-out prompts from 2/12 (raw) and 0/12 (v5) to 12/12 (100%) on both MTP K=5 (17.70 tok/s geomean: 2.13x vs T3_tbik, 1.82x vs unpatched T3_raw, 1.18x vs T1_tbik, 1.14x vs cross-run T1_raw, -8.2% tax vs non-exact MTP_K5_raw) and draft-free Shared28 K=3 (10.64 tok/s: 1.28x vs T3_tbik, 1.10x vs T3_raw). On M5 Max Metal 4, unifying B=1 decode and B=8 verify onto one 0.000000-invariant operator lifted unmounted-edit (E0a) 320-token rebase from 34.1%-45.2% (1/10 exact) to 100.0% reuse at 3.20x greedy (48/48 exact across all 5 regimes, 0/48 stale) and 3.32x stochastic (tau=0.6), while co-mounted edits (E0b, E1-E3) obeyed the truncated geometric maximal-coupling reuse law to 1.09 pp MAE.",
+  "field_and_code_grounding": "Grounded directly in He et al. (2025) on LLM inference batch non-determinism, exact lossless speculative decoding / maximal coupling theory, and our prior Mutable KV RAM (.zrk3) work. Every empirical claim, geomean, median, min-max range, per-prompt row, and theoretical curve is verified mechanically by scripts/verify_doc358_claims.py against archived raw JSON receipts and diagnostic logs. All 6 dual-theme SVGs are generated programmatically from receipts/ by generate_figures.py with zero hand-transcribed numbers and pass phlo-design static + Chromium DOM geometry audit (0 errors, 0 warnings) plus direct visual PNG inspection. Independent read-only Fresh-Eyes close reader (03499917) caught 5 rounding/range discrepancies, a missing `import os` in probe_doc358_first_diff.py, and wide-table / sidenote rail hazards, all fixed and reverified (0/100 detect_slop.py, py_compile PASS across all Python scripts, zero private paths). Independent cold-eyed audit by Abel (relay r-6e856776d0) re-ran SHA256SUMS (30/30), verify_doc358_claims.py, check_research_release.py, py_compile, live M5 Max Phase C parity verification, and exact 1-point Dirac suffix-coupling proof (merged as rand/fixed-point#5 [A] sidenote dirac-suffix-coupling), passing STAGED -> REVIEW after fixing two minor polish nits (Fig 1 caption semicolon and stale 0.3 pp string in RELEASE_LEDGER.md). Subsequent mixed-technical editorial rewrite and plain-English SVG sync (fixed-point preview/staged-research @ de3198d) passed an independent read-only fresh-eyes close read plus Abel's cold-eyed offline bwrap re-audit (r-ae885aaa0a: verify_doc358_claims.py PASS, 30/30 SHA256SUMS, 0 em/en-dashes, 0 semicolons, unique anchorQuote match for dirac-suffix-coupling), followed by explicit T3 operator sign-off.",
+  "adversarial_critiques": [
+    {
+      "alternative_explanation": "The 2.13x MTP K=5 TBIK speedup over T3_tbik could be inflated by an artificially slow batch-invariant M=1 baseline (T3_tbik 8.31 tok/s vs unpatched T3_raw 9.71 tok/s, 1.00x-1.26x overhead).",
+      "probe_or_evidence": "Audited all 12 prompts against BOTH T3_tbik (8.31 tok/s) and unpatched T3_raw (9.71 tok/s) plus same-run T1_tbik (15.02 tok/s) and cross-run unpatched T1_raw from matched H-M3Q v11 on identical 12 prompts (15.52 tok/s). Even against faster unpatched T3_raw, MTP K=5 TBIK (17.70 tok/s, 12/12 exact) wins on 12/12 prompts at 1.822x geomean (1.920x median, 1.42x-2.47x range), beats unpatched T1_raw by 1.140x, and pays an explicit 8.2% end-to-end throughput tax relative to non-exact MTP K=5 Raw (19.28 tok/s, 2/12 exact). Draft-free Shared28 K=3 TBIK also beats T3_raw on 12/12 prompts (1.095x geomean). Full M=1 baseline table and per-prompt breakdowns are foregrounded in Section 3 and Figure 2.",
+      "resolution": "fixed_and_reverified"
+    },
+    {
+      "alternative_explanation": "Phase A raw_cublas verify latency (2,845-3,021 ms) makes TBIK's 131.9-180.2 ms look 16x-22x faster than raw verification, contradicting Phase B where MTP K=5 Raw (19.28 tok/s) is slightly faster than MTP K=5 TBIK (17.70 tok/s).",
+      "probe_or_evidence": "Direct code inspection of transformers Qwen4MoeTextGatedDeltaNet.forward and H-M3Q v11 block-cost receipts proved that Phase A raw_cublas ran without intermediate GDN state recording active, hitting Hugging Face's pure-Python 64-step padded torch_chunk_gated_delta_rule loop (2,845-3,021 ms), whereas Phase B transactional SpecDec routes GDN through sequential torch_recurrent_gated_delta_rule (134.2 ms at K=5 vs 180.2 ms for tbik_no_exp). Removed all 16x-22x Phase A verify-speedup claims from the draft, disclosed the exact GDN chunk-vs-recurrent mechanism explicitly, and anchored all throughput comparisons strictly on end-to-end Phase B decode tok/s.",
+      "resolution": "fixed_and_reverified"
+    },
+    {
+      "alternative_explanation": "Phase C's 3.20x-3.32x Git-Rebase speedup could be mistaken for a general memory-edit speedup, and unified B=1 decode is slower than mixed FP32 step() (25.2 vs 15.6 ms/tok), while stochastic E2 recorded 1/9 stale substring flags.",
+      "probe_or_evidence": "Scoped Phase C claims tightly: 3.20x greedy / 3.32x stochastic holds strictly on E0a (unmounted bank edits, TV=0, 100.0% reuse), and even against faster mixed FP32 B=8 cold decode (4,966 ms), unified E0a rebase (2,513 ms) still delivers a real 1.98x end-to-end wall-clock speedup with 10/10 exact parity (vs 1/10 mixed). Co-mounted edits (E0b, E1-E3) follow the exact truncated geometric maximal-coupling law E[min(Geom(TV)-1, L)]/L (1.09 pp MAE, 0.02 pp on E1), transparently showing why E0b distractor swaps (TV=0.0603) cap reuse at 5.4% (4.9% theory, 1.00x) and motivate selective mounting. Disclosed the 1/9 stochastic E2 substring hit alongside 0/48 stale on greedy tau=0.",
+      "resolution": "fixed_and_reverified"
+    },
+    {
+      "alternative_explanation": "Clean-context close reader (03499917) found 5 rounding/range errors in draft 1 (E1 law pred 15.1% vs 15.0% in Fig 3, 100k vs 200k Rust Monte Carlo draws and <=0.0022 vs 0.00223, 5-17% vs 1.5%-15.1% reuse range, 2.4-6.6 vs 2.5-6.6 pp TwoPhase gain, E0b 1/TV vs (1-TV)/TV), missing `import os` in bundled probe_doc358_first_diff.py, and 6-7 column inline tables.",
+      "probe_or_evidence": "Verified every catch directly against primary receipts and source files, applied surgical fixes across MDX, generate_figures.py, and probe_doc358_first_diff.py, archived the 3 diagnostic logs (probe_doc358_first_diff_gb10.log, git_rebase_v3_{unified_bi,stochastic}.log) into receipts/, scrubbed internal Modal volume IDs from v5 receipt, compacted all tables to <=5 columns, disambiguated T (loops) vs tau (temperature) and M/B (block widths), and reverified 100% pass across verify_doc358_claims.py, py_compile, detect_slop.py (0/100), and all 6 phlo-design SVG audits (0 errors, 0 warnings).",
+      "resolution": "fixed_and_reverified"
+    },
+    {
+      "alternative_explanation": "Abel cold-eyed STAGED -> REVIEW audit (r-6e856776d0) checked whether Two-Phase Rebase suffix resync remained distributionally exact after divergence when cached q_t no longer matches the new prefix, and flagged two minor editorial/ledger nits (semicolon inside Fig 1 JSX caption and stale '0.3 pp maximal coupling fit' in RELEASE_LEDGER.md).",
+      "probe_or_evidence": "Direct code inspection of doc358_phase_c_v3_unified_bi.rs confirmed Two-Phase Rebase passes q_opt=None after divergence, invoking exact 1-point Dirac coupling (accept anchored candidate c with probability p_t(c), else sample p_t(. | != c), preserving exact marginal p_t); Abel published the worked proof as rand/fixed-point#5 (content/marginalia/deterministic-loopmax-and-git-rebase.json, merged into preview/staged-research). Replaced the Fig 1 caption semicolon with ', and', updated RELEASE_LEDGER.md to '1.09 pp MAE (0.02 pp on E1)', refreshed SHA256SUMS.txt, and reverified verify_doc358_claims.py, check_research_release.py --require-review-gate, and zero-leak production build.",
+      "resolution": "fixed_and_reverified"
+    }
+  ],
+  "surprising_or_neat_numbers_audited": [
+    "Exact 0.000000 max logit diff and 0.000000 KL across all 72 visits for K in {1,2,3,5,7,15} on both tbik_no_exp and tbik_full: verified directly in doc358_phase_ab_tbik_v6_receipt.json and contrasted with v5 (0.5703..1.1719 no_exp, 0.5938..1.3125 full) and raw_cublas (1.125..1.5313).",
+    "Phase A raw_cublas 2,845-3,021 ms vs TBIK 131.9-180.2 ms: audited to code and exposed as HF pure-Python 64-step torch_chunk_gated_delta_rule fallback when recording is inactive (excluded from all speedup claims; matched Phase B raw verify is 134.2 ms at K=5).",
+    "K=15 tbik_full (249.4 ms) 2.61x faster than tbik_no_exp (651.8 ms): audited to M=16 x top-8 = 128 batched_mm expert calls per layer vs fused 1-row-per-CTA Triton MoE GEMV kernel.",
+    "Phase C E1 stochastic empirical prefix reuse 15.07% vs geometric maximal-coupling law 15.05% (0.02 pp error, 1.09 pp MAE across E0b/E1/E2/E3): verified directly from doc358_phase_c_v3_stochastic_receipt.json via verify_doc358_claims.py.",
+    "Stage 0A LoopMax naive selection-conditioned distortion [5/18, 13/18] = [0.277778, 0.722222] vs exact two-stage [0.5, 0.5]: verified analytically in verify_doc358_claims.py and Stage 0A of run_doc358_tbik_v6.py."
+  ],
+  "hypothesis_vs_method_attribution": "Separates cleanly across three layers: (1) Algorithmic exactness (proven analytically & Monte Carlo verified): unconditional two-stage LoopMax avoids the 0.2222 TV selection-conditioned bias, and maximal coupling yields exact target marginals with 1 - TV acceptance. (2) Floating-point batch invariance across hardware (causally isolated and closed on both CUDA sm_121 and Metal 4): eliminating the single missed grouped RMSNorm reduction switch (1.192e-7 FP32 shift in hc_norm) closed 72-visit drift from 0.57-1.31 to 0.000000 and lifted 128-tok parity from 0/12 to 12/12 at 1.82x over unpatched T3_raw (8.2% exactness tax vs raw SpecDec); unifying Metal 4 B=1..8 onto one operator lifted E0a reuse from 34.1%-45.2% (1/10 exact) to 100.0% (48/48 greedy exact, 3.20x-3.32x E0a). (3) Information-theoretic reuse boundary & scoped future work: co-mounted edits induce TV=0.020-0.089 and obey E[min(Geom(TV)-1, L)]/L (1.5%-15.1% empirical reuse), motivating selective mounting; multi-request batching (B_req>1), stochastic tau>0 GB10 TBIK throughput, ForkSpec-KV CoW micro-paging, and draft-only OEA are kept explicitly in scoped future work.",
+  "floor_checks": {
+    "arm_symmetry": {
+      "status": "pass",
+      "evidence": "Phase B runs T3_tbik, T1_tbik, MTP_K5_tbik, Shared28_K3_tbik, T3_raw, and MTP_K5_raw on the exact same 12 prompts (128 tok/prompt, identical chat formatting & EOS IDs) in one GB10 run, supplemented by matched H-M3Q v11 T1_raw on the identical 12 prompts. Phase C v3 runs Cold_BI, PrefixReb, and TwoPhase under the exact same unified Metal 4 operator, prompt set (n=48), and SplitMix64 seed schedule."
+    },
+    "math_and_dataflow": {
+      "status": "pass",
+      "evidence": "Stage 0A LoopMax counterexample, maximal coupling exact marginal & 1-TV theorem, Stage 0B 5-op CUDA 0.00e+00 microkernel gate, 72-visit Phase A 0.000000 frontier, Metal 4 Stage 0 0.000000 unified BI gate, and truncated geometric reuse law all verified mechanically by scripts/verify_doc358_claims.py."
+    },
+    "metric_construct_validity": {
+      "status": "pass",
+      "evidence": "Reports raw tok/s for every M=1 baseline and speculative arm, computes speedups against BOTH T3_tbik and faster unpatched T3_raw (plus T1_tbik and T1_raw), separates greedy exact token match from stochastic maximal-coupling marginal match, and reports all 5 Phase C edit regimes separately without averaging away E0b-E3."
+    },
+    "code_spec_receipt_sync": {
+      "status": "pass",
+      "evidence": "verify_doc358_claims.py passes all theorem and receipt assertions with 0 discrepancies; generate_figures.py derives all 6 dual-theme SVGs directly from receipts/ (0 errors, 0 warnings in phlo-design DOM audit); all bundled Python scripts pass py_compile; 0/100 detect_slop.py; 0 em/en-dashes; 0 prose semicolons; 0 private paths."
+    },
+    "trace_and_grader_audit": {
+      "status": "pass",
+      "evidence": "Exact discrete token-ID sequence equality (zero free-text grader ambiguity) for Phase B (12/12 exact vs T3_tbik) and Phase C greedy (48/48 exact vs Cold_BI); transparent disclosure of Phase C stochastic E2 1/9 substring flag under independent maximal-coupling sampling; raw diagnostic logs archived alongside JSON receipts."
+    }
+  },
+  "open_confounds": [],
+  "verdict": "PASS"
+}
