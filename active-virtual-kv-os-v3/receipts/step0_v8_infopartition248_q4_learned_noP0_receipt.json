@@ -1,0 +1,44 @@
+{
+  "experiment": "DOC319_LoopSynapse_v6_Step0_SpanCarve_Baseline",
+  "policy": "raw_endmsg_p2.5_d1.0",
+  "compress_spec": "full",
+  "slot_mask": "l5_p1_p2_coda",
+  "quant": "Q4_0",
+  "no_src_hdr": true,
+  "target_only": true,
+  "lb_byte_stats": {"n_chunks": 66, "raw_toks": 11729, "kept_toks": 2046, "mean_kept_toks": 31.00, "n_active_slots": 8, "bytes_per_slot_tok": 1152, "raw_unpadded_mib": 186.129, "raw_paged_mib": 223.438, "comp_mib": 17.982, "comp_kib_per_chunk": 279.00, "ratio_vs_unpadded": 10.35, "ratio_vs_paged": 12.43},
+  "hm5b_byte_stats": null,
+  "tag": "v8_infopartition248_q4_learned_noP0",
+  "cost_usd": 0.0,
+  "total_elapsed_s": 81.9,
+  "suite1_livingbench": {
+    "elapsed_s": 71.3,
+    "parity_start": 0.0e0,
+    "parity_end": 0.0e0,
+    "compile_fix_s": 0.03,
+    "breakeven_e2e_queries_all": -1.0,
+    "breakeven_e2e_queries_mem60": -1.0,
+    "paired_deltas_ms": {
+      "sparse_zrk3_fix_minus_textrag_sparse_ttft": {"mean": 0.00, "ci95": [0.00, 0.00]},
+      "sparse_zrk3_fix_minus_textrag_sparse_e2e_all": {"mean": 0.00, "ci95": [0.00, 0.00]},
+      "sparse_zrk3_fix_minus_textrag_sparse_e2e_mem60": {"mean": 0.00, "ci95": [0.00, 0.00]},
+      "sparse_zrk3_fix_minus_old_b25_e2e_all": {"mean": 0.00, "ci95": [0.00, 0.00]},
+      "dense_zrk3_fix_minus_textrag_dense_e2e_all": {"mean": 0.00, "ci95": [0.00, 0.00]}
+    },
+    "mcnemar_mem60": {
+      "sparse_zrk3_fix_vs_textrag_sparse": {"n10": 0, "n01": 0, "p_exact": 1.000000},
+      "sparse_zrk3_fix_vs_old_b25": {"n10": 0, "n01": 0, "p_exact": 1.000000}
+    },
+    "arms": {
+      "Base_NoMem": {"mem_pass": 0, "mem_n": 0, "mem_wilson95": [0.0000, 0.0000], "unrel_pass": 0, "unrel_n": 0, "echo_mem": 0, "echo_all": 0, "hit_cap": 0, "hit_cap_fail": 0, "mean_gen_toks_all": 0.00, "mean_gen_toks_mem": 0.00, "ttft_all_ms": 0.00, "ttft_mem_ms": 0.00, "qcap_all_ms": 0.00, "e2e_all_ms": 0.00, "e2e_mem_ms": 0.00, "ood_kl_mean": 0.000000, "ood_kl_max": 0.000000, "misses": []},
+      "TextRAG_SparseLex": {"mem_pass": 0, "mem_n": 0, "mem_wilson95": [0.0000, 0.0000], "unrel_pass": 0, "unrel_n": 0, "echo_mem": 0, "echo_all": 0, "hit_cap": 0, "hit_cap_fail": 0, "mean_gen_toks_all": 0.00, "mean_gen_toks_mem": 0.00, "ttft_all_ms": 0.00, "ttft_mem_ms": 0.00, "qcap_all_ms": 0.00, "e2e_all_ms": 0.00, "e2e_mem_ms": 0.00, "ood_kl_mean": 0.000000, "ood_kl_max": 0.000000, "misses": []},
+      "TextRAG_DenseL5": {"mem_pass": 0, "mem_n": 0, "mem_wilson95": [0.0000, 0.0000], "unrel_pass": 0, "unrel_n": 0, "echo_mem": 0, "echo_all": 0, "hit_cap": 0, "hit_cap_fail": 0, "mean_gen_toks_all": 0.00, "mean_gen_toks_mem": 0.00, "ttft_all_ms": 0.00, "ttft_mem_ms": 0.00, "qcap_all_ms": 0.00, "e2e_all_ms": 0.00, "e2e_mem_ms": 0.00, "ood_kl_mean": 0.000000, "ood_kl_max": 0.000000, "misses": []},
+      "ZRK3_SparseLex_Old_b2.5": {"mem_pass": 0, "mem_n": 0, "mem_wilson95": [0.0000, 0.0000], "unrel_pass": 0, "unrel_n": 0, "echo_mem": 0, "echo_all": 0, "hit_cap": 0, "hit_cap_fail": 0, "mean_gen_toks_all": 0.00, "mean_gen_toks_mem": 0.00, "ttft_all_ms": 0.00, "ttft_mem_ms": 0.00, "qcap_all_ms": 0.00, "e2e_all_ms": 0.00, "e2e_mem_ms": 0.00, "ood_kl_mean": 0.000000, "ood_kl_max": 0.000000, "misses": []},
+      "ZRK3_SparseLex_Fixed": {"mem_pass": 32, "mem_n": 60, "mem_wilson95": [0.4089, 0.6537], "unrel_pass": 20, "unrel_n": 20, "echo_mem": 0, "echo_all": 0, "hit_cap": 0, "hit_cap_fail": 0, "mean_gen_toks_all": 59.96, "mean_gen_toks_mem": 72.45, "ttft_all_ms": 156.51, "ttft_mem_ms": 165.15, "qcap_all_ms": 0.00, "e2e_all_ms": 852.45, "e2e_mem_ms": 995.38, "ood_kl_mean": 0.000000, "ood_kl_max": 0.000000, "misses": ["qa_02", "qa_03", "qa_04", "qa_06", "qa_08", "qa_10", "qa_12", "qa_15", "qa_16", "qa_17", "qa_18", "qa_19", "qa_20", "qa_27", "qa_28", "bt_aud_01", "bt_cur_03", "bt_aud_03", "bt_cur_05", "bt_aud_08", "sit_03", "sit_04", "sit_05", "sit_06", "sit_07", "sit_08", "sit_11", "sit_14"]},
+      "ZRK3_DenseL5_Fixed": {"mem_pass": 0, "mem_n": 0, "mem_wilson95": [0.0000, 0.0000], "unrel_pass": 0, "unrel_n": 0, "echo_mem": 0, "echo_all": 0, "hit_cap": 0, "hit_cap_fail": 0, "mean_gen_toks_all": 0.00, "mean_gen_toks_mem": 0.00, "ttft_all_ms": 0.00, "ttft_mem_ms": 0.00, "qcap_all_ms": 0.00, "e2e_all_ms": 0.00, "e2e_mem_ms": 0.00, "ood_kl_mean": 0.000000, "ood_kl_max": 0.000000, "misses": []}
+    }
+  },
+  "suite2_hm5b_warm_f1": null,
+  "suite3_d3_long_context": null,
+  "suite4_mounted_ifeval_and_contam": null
+}

@@ -1,0 +1,61 @@
+{
+  "experiment_id": "DOC-355-spanmerge_v8_infopartition248",
+  "timestamp_utc": "2026-12-23T08:03:13.809438+00:00",
+  "total_elapsed_s": 16255.8,
+  "cfg": {
+    "num_slots": 8,
+    "nkv": 8,
+    "hd": 128,
+    "hidden_size": 2304,
+    "m_body_per_slot": [
+      62,
+      4,
+      4,
+      62,
+      22,
+      22,
+      22,
+      34
+    ],
+    "m_closure": 2,
+    "info_alpha": 0.25,
+    "info_beta": 1.5,
+    "width_penalty": 0.12,
+    "d_ctx": 256,
+    "r_res": 64,
+    "b_pref": 2.5,
+    "b_dec": 1.0,
+    "add_ln_r_bias": true,
+    "q4_group_size": 32,
+    "q4_ste": true,
+    "resid_scale_init": 0.10033534773107558,
+    "m_total_per_slot": [
+      64,
+      6,
+      6,
+      64,
+      24,
+      24,
+      24,
+      36
+    ],
+    "total_slot_vectors": 248
+  },
+  "projected_lb_unpadded_q4_ratio": 10.35,
+  "final_kl_50": 0.06731,
+  "final_res_k_up_norm": 25.4356,
+  "final_res_v_up_norm": 20.8277,
+  "final_span_feat_proj_norm": 2.9135,
+  "final_eval": {
+    "tag": "spanmerge_v8_infopartition248_final",
+    "elapsed_s": 65.8,
+    "hm5b_tf_em_all": 96,
+    "hm5b_tf_em_gist": 48,
+    "hm5b_tf_em_verb": 48,
+    "hm5b_eos_top1": 96,
+    "hm5b_gist_nll": 0.0346,
+    "hm5b_verb_nll": 0.0047,
+    "s4b_kl_mean": 0.14836,
+    "s4b_kl_p95": 0.60601
+  }
+}

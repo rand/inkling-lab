@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="Rate-distortion Pareto frontier and four-suite accuracy comparison">
+  <title>Rate-distortion Pareto frontier and four-suite accuracy comparison</title>
+  <rect width="1160" height="560" fill="#0F0F12" rx="6"/>
+  <text x="28" y="30" fill="#F0688A" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.2">FIGURE 3 / FROZEN RATE-DISTORTION FRONTIER (LIVE 4-BIT METAL 4)</text>
+  <text x="28" y="55" fill="#ECDFC4" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700">Circuit-guided compression shrinks real-notes KV 6.3x to 10.4x and lifts exact recall</text>
+  <text x="28" y="76" fill="#9B9488" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12.5">Left: real-notes accuracy vs. memory size (with matched policy-bias drops). Right: four-suite comparison against uncompressed ZRK3</text>
+  <line x1="28" y1="88" x2="1132" y2="88" stroke="#2B2926" stroke-width="1"/>
+
+  <rect x="28" y="104" width="560" height="408" fill="#151419" stroke="#2B2926" rx="6"/>
+  <text x="46" y="130" fill="#ECDFC4" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700">LivingBench accuracy vs. memory footprint (log scale)</text>
+  <text x="46" y="148" fill="#9B9488" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11.5">Dashed vertical drops show matched policy-bias controls (learned log-mass calibration effect)</text>
+  <line x1="86" y1="446.0" x2="562" y2="446.0" stroke="#24221F" stroke-width="1"/>
+  <text x="76" y="450.0" text-anchor="end" fill="#9B9488" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5">0/60</text>
+  <line x1="86" y1="377.0" x2="562" y2="377.0" stroke="#24221F" stroke-width="1"/>
+  <text x="76" y="381.0" text-anchor="end" fill="#9B9488" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5">15/60</text>
+  <line x1="86" y1="308.0" x2="562" y2="308.0" stroke="#24221F" stroke-width="1"/>
+  <text x="76" y="312.0" text-anchor="end" fill="#9B9488" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5">30/60</text>
+  <line x1="86" y1="239.0" x2="562" y2="239.0" stroke="#24221F" stroke-width="1"/>
+  <text x="76" y="243.0" text-anchor="end" fill="#9B9488" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5">45/60</text>
+  <line x1="86" y1="170.0" x2="562" y2="170.0" stroke="#24221F" stroke-width="1"/>
+  <text x="76" y="174.0" text-anchor="end" fill="#9B9488" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5">60/60</text>
+  <line x1="128.7" y1="170" x2="128.7" y2="446" stroke="#24221F" stroke-width="1"/>
+  <text x="128.7" y="464" text-anchor="middle" fill="#9B9488" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5">18M</text>
+  <line x1="215.6" y1="170" x2="215.6" y2="446" stroke="#24221F" stroke-width="1"/>
+  <text x="215.6" y="464" text-anchor="middle" fill="#9B9488" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5">30M</text>
+  <line x1="333.5" y1="170" x2="333.5" y2="446" stroke="#24221F" stroke-width="1"/>
+  <text x="333.5" y="464" text-anchor="middle" fill="#9B9488" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5">60M</text>
+  <line x1="420.4" y1="170" x2="420.4" y2="446" stroke="#24221F" stroke-width="1"/>
+  <text x="420.4" y="464" text-anchor="middle" fill="#9B9488" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5">100M</text>
+  <line x1="525.9" y1="170" x2="525.9" y2="446" stroke="#24221F" stroke-width="1"/>
+  <text x="525.9" y="464" text-anchor="middle" fill="#9B9488" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5">186M</text>
+  <text x="324.0" y="484" text-anchor="middle" fill="#9B9488" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11">LivingBench bank footprint on disk (MiB, unpadded)</text>
+  <line x1="86" y1="174.6" x2="562" y2="174.6" stroke="#8A8377" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <text x="558" y="168.6" text-anchor="end" fill="#9B9488" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10">Raw TextRAG: 59/60 (1,237 ms)</text>
+  <polyline points="128.6,239.0 213.2,206.8 425.5,179.2" fill="none" stroke="#F0688A" stroke-width="2.4"/>
+  <line x1="128.6" y1="245.0" x2="128.6" y2="303.0" stroke="#E8B059" stroke-width="1.8" stroke-dasharray="3,3"/>
+  <circle cx="128.6" cy="308.0" r="4.0" fill="#151419" stroke="#E8B059" stroke-width="2.0"/>
+  <line x1="213.2" y1="212.8" x2="213.2" y2="220.2" stroke="#E8B059" stroke-width="1.8" stroke-dasharray="3,3"/>
+  <circle cx="213.2" cy="225.2" r="4.0" fill="#151419" stroke="#E8B059" stroke-width="2.0"/>
+  <circle cx="134.0" cy="432.2" r="4.5" fill="#8A8377" stroke="#060608" stroke-width="1.6"/>
+  <text x="145.0" y="436.2" text-anchor="start" fill="#D5CBB6" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">Zero-shot MeanPool: 3/60</text>
+  <circle cx="134.0" cy="312.6" r="4.8" fill="#9B9488" stroke="#060608" stroke-width="1.6"/>
+  <text x="146.0" y="327.6" text-anchor="start" fill="#D5CBB6" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">v6 uniform (10.0x): 29/60</text>
+  <circle cx="128.6" cy="280.4" r="5.0" fill="#5EC4B6" stroke="#060608" stroke-width="1.6"/>
+  <text x="140.6" y="284.4" text-anchor="start" fill="#D5CBB6" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">v7 Shapley (10.4x): 36/60</text>
+  <circle cx="128.6" cy="252.8" r="5.0" fill="#5EC4B6" stroke="#060608" stroke-width="1.6"/>
+  <text x="140.6" y="257.8" text-anchor="start" fill="#D5CBB6" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">v7b Pinned (10.4x): 42/60</text>
+  <circle cx="128.6" cy="239.0" r="6.0" fill="#F0688A" stroke="#060608" stroke-width="1.6"/>
+  <text x="126.6" y="205.0" text-anchor="start" fill="#F0688A" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700">v8 (10.4x): 45/60</text>
+  <circle cx="213.2" cy="206.8" r="7.2" fill="#F0688A" stroke="#060608" stroke-width="1.6"/>
+  <text x="213.2" y="190.8" text-anchor="start" fill="#F0688A" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700">v8b (6.3x): 52/60</text>
+  <circle cx="425.5" cy="179.2" r="5.2" fill="#5EC4B6" stroke="#060608" stroke-width="1.6"/>
+  <text x="419.5" y="207.2" text-anchor="end" fill="#D5CBB6" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">Full Q4 (1.8x): 58/60</text>
+  <circle cx="526.0" cy="183.8" r="5.2" fill="#9B9488" stroke="#060608" stroke-width="1.6"/>
+  <text x="524.0" y="225.8" text-anchor="end" fill="#D5CBB6" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">Uncomp Q8 (1.0x): 57/60</text>
+  <text x="225.2" y="229.2" fill="#E8B059" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="600">v8b policy: 48/60 (-4)</text>
+  <text x="140.6" y="304.0" fill="#E8B059" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="600">v8 policy: 30/60 (-15)</text>
+  <rect x="608" y="104" width="524" height="408" fill="#151419" stroke="#2B2926" rx="6"/>
+  <text x="626" y="130" fill="#ECDFC4" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700">Four-suite accuracy (%): frozen frontier vs. uncompressed</text>
+  <rect x="626" y="142" width="11" height="11" fill="#E8B059" rx="2"/>
+  <text x="642" y="152" fill="#D5CBB6" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11">v8 (10.4x)</text>
+  <rect x="734" y="142" width="11" height="11" fill="#F0688A" rx="2"/>
+  <text x="750" y="152" fill="#D5CBB6" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700">v8b (6.3x)</text>
+  <rect x="844" y="142" width="11" height="11" fill="#5EC4B6" rx="2"/>
+  <text x="860" y="152" fill="#D5CBB6" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11">Uncompressed Q8 (1.0x)</text>
+  <line x1="740.0" y1="170" x2="740.0" y2="428" stroke="#24221F" stroke-width="1"/>
+  <text x="740.0" y="444" text-anchor="middle" fill="#9B9488" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5">0%</text>
+  <line x1="817.5" y1="170" x2="817.5" y2="428" stroke="#24221F" stroke-width="1"/>
+  <text x="817.5" y="444" text-anchor="middle" fill="#9B9488" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5">25%</text>
+  <line x1="895.0" y1="170" x2="895.0" y2="428" stroke="#24221F" stroke-width="1"/>
+  <text x="895.0" y="444" text-anchor="middle" fill="#9B9488" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5">50%</text>
+  <line x1="972.5" y1="170" x2="972.5" y2="428" stroke="#24221F" stroke-width="1"/>
+  <text x="972.5" y="444" text-anchor="middle" fill="#9B9488" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5">75%</text>
+  <line x1="1050.0" y1="170" x2="1050.0" y2="428" stroke="#24221F" stroke-width="1"/>
+  <text x="1050.0" y="444" text-anchor="middle" fill="#9B9488" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5">100%</text>
+  <text x="730" y="206" text-anchor="end" fill="#D5CBB6" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600">LivingBench (60)</text>
+  <rect x="740.0" y="178" width="232.5" height="13" fill="#E8B059" rx="2"/>
+  <text x="978.5" y="188.5" fill="#E8B059" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500">45/60</text>
+  <rect x="740.0" y="194" width="268.7" height="13" fill="#F0688A" rx="2"/>
+  <text x="1014.7" y="204.5" fill="#F0688A" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700">52/60</text>
+  <rect x="740.0" y="210" width="294.5" height="13" fill="#5EC4B6" rx="2"/>
+  <text x="1040.5" y="220.5" fill="#5EC4B6" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500">57/60</text>
+  <text x="730" y="268" text-anchor="end" fill="#D5CBB6" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600">H-M5b Escalation</text>
+  <rect x="740.0" y="240" width="300.3" height="13" fill="#E8B059" rx="2"/>
+  <text x="1046.3" y="250.5" fill="#E8B059" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500">93/96</text>
+  <rect x="740.0" y="256" width="303.5" height="13" fill="#F0688A" rx="2"/>
+  <text x="1049.5" y="266.5" fill="#F0688A" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700">94/96</text>
+  <rect x="740.0" y="272" width="235.7" height="13" fill="#5EC4B6" rx="2"/>
+  <text x="981.7" y="282.5" fill="#5EC4B6" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500">73/96</text>
+  <text x="730" y="330" text-anchor="end" fill="#D5CBB6" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600">D3 Long-Ctx (128)</text>
+  <rect x="740.0" y="302" width="302.7" height="13" fill="#E8B059" rx="2"/>
+  <text x="1048.7" y="312.5" fill="#E8B059" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500">125/128</text>
+  <rect x="740.0" y="318" width="310.0" height="13" fill="#F0688A" rx="2"/>
+  <text x="1056.0" y="328.5" fill="#F0688A" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700">128/128</text>
+  <rect x="740.0" y="334" width="310.0" height="13" fill="#5EC4B6" rx="2"/>
+  <text x="1056.0" y="344.5" fill="#5EC4B6" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500">128/128</text>
+  <text x="730" y="392" text-anchor="end" fill="#D5CBB6" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600">Mounted IFEval</text>
+  <rect x="740.0" y="364" width="184.1" height="13" fill="#E8B059" rx="2"/>
+  <text x="930.1" y="374.5" fill="#E8B059" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500">19/32</text>
+  <rect x="740.0" y="380" width="242.2" height="13" fill="#F0688A" rx="2"/>
+  <text x="988.2" y="390.5" fill="#F0688A" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700">25/32</text>
+  <rect x="740.0" y="396" width="242.2" height="13" fill="#5EC4B6" rx="2"/>
+  <text x="988.2" y="406.5" fill="#5EC4B6" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500">25/32</text>
+  <rect x="626" y="460" width="488" height="38" fill="rgba(240, 104, 138, 0.22)" stroke="#F0688A" rx="4"/>
+  <text x="870.0" y="483" text-anchor="middle" fill="#ECDFC4" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="10.4" font-weight="700">v8b cuts 8K live KL 10.2x (0.00063 vs 0.00648), 727 vs 1,100 ms E2E (non-interleaved)</text>
+  <line x1="28" y1="528" x2="1132" y2="528" stroke="#2B2926" stroke-width="1"/>
+  <text x="28" y="547" fill="#9B9488" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5">Source: live 4-bit M5 Max Metal 4 receipts (0.00e0 per-slot parity, 0/32 Suite 4B contamination across all trained variants).</text>
+
+</svg>

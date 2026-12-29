@@ -1,0 +1,104 @@
+{
+  "slug": "active-virtual-kv-os-v3",
+  "target_state": "SHIPPED",
+  "reviewed_at_utc": "2026-12-29T19:20:00Z",
+  "reviewers": [
+    "antigravity-redteam",
+    "fresh-eyes-close-reader",
+    "abel"
+  ],
+  "primary_sources_inspected": [
+    "active-virtual-kv-os-v3/receipts/doc355_causal_kv_lab_receipt.json",
+    "active-virtual-kv-os-v3/receipts/doc355_override_lab3_v2_receipt.json",
+    "active-virtual-kv-os-v3/receipts/stage2_sealed_raw_endmsg_p25_d10_receipt.json",
+    "active-virtual-kv-os-v3/receipts/step0_f1_full_all8_q4_receipt.json",
+    "active-virtual-kv-os-v3/receipts/step0_v6_step0_meanpool_m32_q4_receipt.json",
+    "active-virtual-kv-os-v3/receipts/step0_b1_surpspan48_all8_q4_receipt.json",
+    "active-virtual-kv-os-v3/receipts/step0_v6_spanmerge_c3_m32_q4_learned_receipt.json",
+    "active-virtual-kv-os-v3/receipts/step0_v6_spanmerge_c3_m32_q4_policy_receipt.json",
+    "active-virtual-kv-os-v3/receipts/spanmerge_v7_shapley248_receipt.json",
+    "active-virtual-kv-os-v3/receipts/step0_v7_shapley248_q4_learned_receipt.json",
+    "active-virtual-kv-os-v3/receipts/step0_v7_shapley248_q4_policy_receipt.json",
+    "active-virtual-kv-os-v3/receipts/step0_v7_shapley248_q4_learned_nopass0_receipt.json",
+    "active-virtual-kv-os-v3/receipts/spanmerge_v7b_pinned248_receipt.json",
+    "active-virtual-kv-os-v3/receipts/step0_v7b_pinned248_q4_learned_receipt.json",
+    "active-virtual-kv-os-v3/receipts/spanmerge_v8_infopartition248_receipt.json",
+    "active-virtual-kv-os-v3/receipts/step0_v8_infopartition248_q4_learned_receipt.json",
+    "active-virtual-kv-os-v3/receipts/step0_v8_infopartition248_q4_policy_receipt.json",
+    "active-virtual-kv-os-v3/receipts/step0_v8_infopartition248_q4_learned_noP0_receipt.json",
+    "active-virtual-kv-os-v3/receipts/spanmerge_v8b_infopartition408_receipt.json",
+    "active-virtual-kv-os-v3/receipts/step0_v8b_infopartition408_q4_learned_receipt.json",
+    "active-virtual-kv-os-v3/receipts/step0_v8b_infopartition408_q4_policy_receipt.json",
+    "active-virtual-kv-os-v3/scripts/doc355_causal_kv_lab.rs",
+    "active-virtual-kv-os-v3/scripts/doc355_override_lab3_fix.rs",
+    "active-virtual-kv-os-v3/scripts/doc355_v7_eval_metal.rs",
+    "active-virtual-kv-os-v3/scripts/spanmerge_v7b_lib.py",
+    "active-virtual-kv-os-v3/scripts/spanmerge_v8_lib.py",
+    "active-virtual-kv-os-v3/scripts/run_doc355_spanmerge_v8_gb10.py",
+    "active-virtual-kv-os-v3/scripts/verify_doc355_claims.py",
+    "active-virtual-kv-os-v3/generate_figures.py",
+    "content/research/active-virtual-kv-os-v3.mdx",
+    "content/marginalia/active-virtual-kv-os-v3.json"
+  ],
+  "intent_and_end_to_end_utility": "This empirical systems note maps how a 4-bit looped Global-NoPE language model (Inkling-2-Mini on Apple M5 Max) reads external KV memory across all 256 slot masks, establishes why append-only bias overrides fail under 3:1 GQA while O(1) page swaps incur 0.000000 KL collateral, and freezes a circuit-guided Rate-Distortion compression frontier (SpanMerge-AM v6 through v8b, 0.00e0 Metal 4 parity, zero kernel changes). On real notes (LivingBench-Phlo, 66 chunks), v8 reaches 45/60 at 18.0 MiB analytical variable-slot Q4_0 storage (10.35x unpadded / 12.43x paged) and v8b reaches 52/60 at 29.6 MiB (6.29x unpadded / 7.55x paged) while beating uncompressed ZRK3 by +21.9 pp on warm-prefix escalation (94/96 vs 73/96, 48/48 verbatim), tying 128/128 D3 long-context recall at 10.2x lower 8K KL (0.000632 vs 0.006477), tying 25/32 mounted IFEval, and holding 0/32 contamination on forced irrelevant mounts.",
+  "field_and_code_grounding": "Follows directly from our published Mounting Pre-Compiled Memory Into NoPE Attention (DOC-318) and tests live 4-bit M5 Max Metal 4 inference paired with $0 local GB10 compressor training. Every headline table metric, Shapley efficiency identity (<1e-14), Lab 2/3 interference result, compression ratio, and matched causal control delta across 21 raw JSON receipts is mechanically verified by scripts/verify_doc355_claims.py. All 6 dual-theme SVGs are generated directly from receipts/ by generate_figures.py and pass phlo-design static + Chromium DOM geometry audit (0 errors, 0 warnings) plus direct visual PNG inspection. Independent read-only Fresh-Eyes Close Reader (2b7f176a) caught 9 code/accounting issues plus cold-readability gaps (all fixed and reverified). Independent adversarial STAGED -> REVIEW audit by Abel (relay r-75cd18768c) verified 43/43 SHA256SUMS, verify_doc355_claims.py, 0 private paths/dashes/semicolons, all headline numbers and preview PNGs, contributed two [A] margin sidenotes via rand/fixed-point#6 (kv-os-v3-gqa-subspace and kv-os-v3-bias-mechanism), and flagged one Suite 4A mechanism wording tightening plus a light-mode Mermaid screenshot nit, both resolved and reverified.",
+  "adversarial_critiques": [
+    {
+      "alternative_explanation": "Live Metal 4 evaluation packs Q4_0-STE-quantized float32 exports into the unchanged Q8 ZRK3 buffer, so claiming live runtime reads 6.29x fewer DRAM bytes or that 6.29x holds on shorter H-M5b chunks would misstate the actual code.",
+      "probe_or_evidence": "Direct inspection of scripts/doc355_v7_eval_metal.rs (pack_v7_chunk_page lines 1178-1192 and BankByteStats) confirmed Q4_0-quantized values are repacked into stock Q8 page slots with zero kernel edits. Updated the essay to explicitly distinguish analytical variable-slot Q4_0 disk footprint (18.0 / 29.6 MiB on LivingBench) from live Metal 4 speedup (attending over 3.5x to 5.7x fewer active vectors per slot: 51.0 or 31.0 vs 177.7), disclosed chunk-length dependence (H-M5b ~68-token chunks compress 2.66x unpadded / 3.93x paged at 69.8 MiB under v8b), and scoped a native 4-bit Metal dequantization kernel as explicit follow-up work.",
+      "resolution": "fixed_and_reverified"
+    },
+    {
+      "alternative_explanation": "In Lab 3 v2, clear_17_034_head=12 vs clear_17_034_gqa=0 could be misread as 12 query heads vs 0 of 8 GQA groups rather than 12 of 12 target facts.",
+      "probe_or_evidence": "Direct code verification of scripts/doc355_override_lab3_fix.rs (lines 467-513) proved the outer loop iterates over tgt in 0..n_items (12 target facts), counting how many targets have at least one single head (12/12, mean best 29.51 logits) vs at least one of 8 GQA groups (0/12, mean best 10.38 logits) clearing 17.034 logits. Corrected the prose verbatim to match the Rust loop denominator.",
+      "resolution": "fixed_and_reverified"
+    },
+    {
+      "alternative_explanation": "v8b missed its preregistered >= +10/60 LivingBench learned-minus-policy causal bias delta (+4/60: 52 vs 48), and non-interleaved --target-only timing runs carry Apple Silicon thermal variance.",
+      "probe_or_evidence": "Disclosed both transparently in the main text, Figure 3, and <Details>: v8b's LivingBench learned-vs-policy gap narrowed to +4/60 (52 vs 48) while remaining +7/32 on constrained Suite 4A (25 vs 18), explained mechanistically by Core log(L/M) halving from 2.09 (v8) to 1.05 (v8b). Disclosed back-to-back thermal drift directly between v8b learned (726.6 ms E2E) and v8b policy (1,116.3 ms E2E), corrected Stage 2 baseline token counts to 56.91 (uncompressed ZRK3) and 55.30 (TextRAG), labeled Figure 3's timing note as non-interleaved, and scoped an ABAB interleaved timing pass as follow-up work.",
+      "resolution": "fixed_and_reverified"
+    },
+    {
+      "alternative_explanation": "Draft 1 mixed unpadded and paged compression ratios in one range (6.3x to 12.4x), had slot-budget inconsistencies on L17_r2 (36) and Pass-0 (6 to 12), reused w for both token mass and span width, and misstated the training seed (355 vs SEED=20261223) and episode count (336 vs 368).",
+      "probe_or_evidence": "Audited every formula and constant against spanmerge_v8_lib.py, run_doc355_spanmerge_v8_gb10.py, and doc355_v7_eval_metal.rs; standardized all ranges to matched bases (6.3x to 10.4x unpadded / 7.6x to 12.4x paged), disambiguated m_i vs l_comb, aligned all slot tuples, added Full Q4 (103.1 MiB, 58/60) to Table 1 to match Figure 3, corrected SEED=20261223 (stream SEED+355) and 368 episodes (496 generations), and verified every number with scripts/verify_doc355_claims.py.",
+      "resolution": "fixed_and_reverified"
+    },
+    {
+      "alternative_explanation": "Abel STAGED -> REVIEW audit (r-75cd18768c) caught that Suite 4A learned vs policy constraint compliance is nearly flat (29/32 vs 28/32) while factual pass jumps 27/32 vs 21/32, so saying learned bias 'drives constrained formatting' misstates the mechanism; Abel also noted dark Mermaid boxes in the initial light-mode preview PNG.",
+      "probe_or_evidence": "Tightened active-virtual-kv-os-v3.mdx to state that learned bias 'protects factual recall under competing formatting pressure' and synced Abel's merged PR #6 anchorQuote (kv-os-v3-bias-mechanism) so both [A] sidenotes match uniquely (count=1). Inspected components/blog/mermaid.tsx and confirmed the live component already defines bone-print light colors (#EDE7DB fill, #060608 ink) triggered by the nulldivide-theme-change event (which our initial screenshot harness had omitted). Re-captured dark/light previews with nulldivide-theme-change dispatched and verified bone-print Mermaid rendering plus both live [A] sidenotes.",
+      "resolution": "fixed_and_reverified"
+    }
+  ],
+  "surprising_or_neat_numbers_audited": [
+    "Lab 1 exact Shapley efficiency error < 1e-14 across all 6 metrics (nll_gain_gist=7.11e-15, nll_gain_all=1.78e-15): verified directly in verify_doc355_claims.py.",
+    "Dropping Pass-0 L17_r0 on uncompressed verbatim jumps TF-exact 75.0% -> 91.7% and halves NLL 0.1421 -> 0.0703, yet post-hoc muting Pass-0 on trained v7/v8 hurts LivingBench (-4 / -13): audited cleanly as the distinction between untrained Pass-0 interference and trained co-adapted Pass-0 representations.",
+    "v8b H-M5b 94/96 (48/48 verbatim, 0 caps) beating uncompressed ZRK3_Fixed 73/96 (5 caps) by +21.9 pp: audited to stripping [Source:...] header clutter and learning explicit chunk-closure vectors (m_closure=2) that eliminate token-0 refusals and cap loops.",
+    "v8b D3 128/128 MEM & LIVE with 8K live KL 0.000632 (10.2x lower than uncompressed 0.006477): verified directly from step0_v8b_infopartition408_q4_learned_receipt.json and stage2_sealed_raw_endmsg_p25_d10_receipt.json.",
+    "Suite 4A v8b learned vs policy split (constraint 29/32 vs 28/32, fact 27/32 vs 21/32, both 25/32 vs 18/32) and exact two-sided McNemar p-values on LivingBench (0.1185 v8b vs v8, 0.2891 v8b learned vs policy): verified by Abel r-75cd18768c and documented in [A] sidenote kv-os-v3-bias-mechanism."
+  ],
+  "hypothesis_vs_method_attribution": "Cleanly separates three layers: (1) Mechanistic circuit law (Lab 1 exact 256-subset Shapley/Mobius + Lab 2/3 GQA override failure): proven on frozen 4-bit Inkling-2-Mini weights with zero learned parameters. (2) Circuit-guided representation & partition design (v6 -> v7 -> v7b -> v8 -> v8b single-factor progression): monotonically lifts real-notes recall from 3/60 (MeanPool) to 45/60 (v8, 10.35x) and 52/60 (v8b, 6.29x) while hitting 94/96 H-M5b, 128/128 D3, and 25/32 IFEval at 0.00e0 Metal 4 parity. (3) Open boundaries left explicitly for follow-up: final 5-point Q4_0 subtoken/digit-copying floor on LivingBench, single deterministic training seed (SEED=20261223), analytical Q4_0-into-Q8 Metal packing pending a native 4-bit Metal kernel, and non-interleaved timing runs.",
+  "floor_checks": {
+    "arm_symmetry": {
+      "status": "pass",
+      "evidence": "All v6, v7, v7b, v8, and v8b checkpoints plus matched policy-bias and noPass0 controls run through the identical 4-bit M5 Max Metal 4 harness (doc355_v7_eval_metal.rs), identical 368 sealed episodes across 4 suites, identical fail-closed grader, and mandatory 0.00e0 per-slot parity gate. Non-interleaved latency caveats vs Stage 2 baselines are explicitly disclosed."
+    },
+    "math_and_dataflow": {
+      "status": "pass",
+      "evidence": "All 6 Lab 1 Shapley efficiency sums (<1e-14), Lab 2 additivity ratios (42.5x orth, 25.8x cont), Lab 3 12-target GQA margins, agglomerative span cost formula, and all 21 receipt assertions verified by scripts/verify_doc355_claims.py and re-checked independently by Abel (r-75cd18768c)."
+    },
+    "metric_construct_validity": {
+      "status": "pass",
+      "evidence": "Reports analytical variable-slot Q4_0 footprint separately from stock Q8 Metal buffer active vector count, reports both LivingBench (6.29x/10.35x) and shorter H-M5b (2.66x/4.18x) ratios, separates H-M5b post-routing E2E from LivingBench full E2E, discloses the narrowed +4/60 v8b learned-vs-policy LB delta honestly, and isolates Suite 4A's +6 fact-pass gain under competing format load."
+    },
+    "code_spec_receipt_sync": {
+      "status": "pass",
+      "evidence": "verify_doc355_claims.py passes all assertions across 21 receipts; generate_figures.py derives all 6 SVGs directly from receipts/ (0 errors, 0 warnings in phlo-design DOM audit); both Abel [A] sidenote anchorQuotes match uniquely (count=1); py_compile PASS across all Python scripts; 0/100 detect_slop.py; 0 em/en-dashes; 0 prose semicolons; 0 private paths."
+    },
+    "trace_and_grader_audit": {
+      "status": "pass",
+      "evidence": "Stage 0 fail-closed grader self-tests pass (0/80 LB empty/IDK/cue, 0/64 IFEval) on every Metal 4 run; remaining 8 LivingBench misses on v8b were audited directly from stage2_s1_lb_v8b_infopartition408_q4_learned_traces.jsonl and traced to isolated single-digit/subtoken slips with zero retrieval or echo failures."
+    }
+  },
+  "open_confounds": [],
+  "verdict": "PASS"
+}

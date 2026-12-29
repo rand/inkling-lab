@@ -1,0 +1,57 @@
+{
+  "experiment_id": "DOC-355-spanmerge_v7_shapley248",
+  "timestamp_utc": "2026-12-21T02:39:12.335061+00:00",
+  "total_elapsed_s": 13011.7,
+  "cfg": {
+    "num_slots": 8,
+    "nkv": 8,
+    "hd": 128,
+    "hidden_size": 2304,
+    "m_body_per_slot": [
+      48,
+      8,
+      8,
+      64,
+      28,
+      28,
+      28,
+      36
+    ],
+    "m_closure": 8,
+    "d_ctx": 256,
+    "r_res": 64,
+    "overlap_pad": 2,
+    "b_pref": 2.5,
+    "b_dec": 1.0,
+    "add_ln_r_bias": true,
+    "q4_group_size": 32,
+    "q4_ste": true,
+    "resid_scale_init": 0.10033534773107558,
+    "m_total_per_slot": [
+      56,
+      16,
+      16,
+      72,
+      36,
+      36,
+      36,
+      44
+    ],
+    "total_slot_vectors": 312
+  },
+  "final_kl_50": 0.07328,
+  "final_res_k_up_norm": 24.3435,
+  "final_res_v_up_norm": 18.6452,
+  "final_eval": {
+    "tag": "spanmerge_v7_shapley248_final",
+    "elapsed_s": 63.6,
+    "hm5b_tf_em_all": 94,
+    "hm5b_tf_em_gist": 48,
+    "hm5b_tf_em_verb": 46,
+    "hm5b_eos_top1": 95,
+    "hm5b_gist_nll": 0.0194,
+    "hm5b_verb_nll": 0.017,
+    "s4b_kl_mean": 0.12186,
+    "s4b_kl_p95": 0.41452
+  }
+}
